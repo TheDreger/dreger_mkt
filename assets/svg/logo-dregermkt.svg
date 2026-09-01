@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48" width="260" height="48" role="img" aria-label="dregermkt">
+  <!-- Monocromatico. Herda a cor do contexto: currentColor. Sobre creme fica preto, dentro do bloco preto fica creme. -->
+  <g fill="currentColor">
+    <path d="M8 8h14c11 0 18 7.2 18 16s-7 16-18 16H8z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+    <circle cx="22" cy="24" r="3.6"/>
+    <text x="56" y="32" font-family="DM Sans, system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.02em">dreger</text>
+    <text x="146" y="32" font-family="DM Mono, ui-monospace, monospace" font-size="24" font-weight="500" letter-spacing="0.02em" opacity="0.55">mkt</text>
+  </g>
+</svg>

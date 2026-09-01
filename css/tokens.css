@@ -1,0 +1,109 @@
+/* ==========================================================================
+   tokens.css — variáveis da marca @dregermkt
+   v2 — creme e preto. Fonte da verdade: DESIGN.md §10 (base), §2.2 (paleta),
+   §3.2 (tipografia), §4 (grid/espaço/raio), §7 (movimento) e §13 (adições).
+   NENHUM valor visual fora do DESIGN.md. Não existe cor de acento.
+   ========================================================================== */
+
+:root {
+  /* --- Creme: fundo dominante (DESIGN.md §2.2) ------------------------- */
+  --paper-100: #FCF9EF;
+  --paper-200: #F4EFE0;
+  --paper-300: #E7E1CE;
+
+  /* --- Preto: texto sobre creme e fundo dos blocos invertidos ---------- */
+  --ink-900: #0B0B0B;
+  --ink-800: #161615;
+  --ink-700: #242422;
+
+  /* --- Texto sobre creme ----------------------------------------------- */
+  --graphite: #3B3B38;
+  --muted: #6E6C64;
+  --muted-dim: #97948A;
+
+  /* --- Texto dentro do bloco preto (o creme inverte de papel) ---------- */
+  --paper-on-dark: #DBD6C6;
+  --dim-on-dark: #8B877C;
+
+  /* --- Linhas ----------------------------------------------------------- */
+  --line-dark: rgba(11, 11, 11, .14);
+  --line-dark-strong: rgba(11, 11, 11, .28);
+  --line-light: rgba(252, 249, 239, .16);
+
+  /* --- Funcional: só mensagem de erro de formulário -------------------- */
+  --danger: #B3261E;
+
+  /* --- Acento ciano (DESIGN.md §13) -------------------------------------
+     A única exceção à regra de duas cores.
+     REGRA QUE MANDA (§13.1): #5FE0F0 sobre creme dá ~1,4:1 — reprova
+     qualquer texto, e é ainda mais severa que o âmbar que veio antes.
+     Sobre creme, ciano só existe como PREENCHIMENTO com texto --ink-900 por
+     cima, ou como borda/filete. Para texto ciano sobre creme, use
+     --cyan-ink. Dentro de bloco preto, --cyan-500 em texto é permitido
+     (~11:1) e fica ótimo.                                                  */
+  --cyan-500: #5FE0F0;  /* o acento. Preenchimento sobre creme, texto sobre preto */
+  --cyan-600: #3FC9DB;  /* hover e pressed */
+  --cyan-ink: #0B6C7A;  /* a única forma de ciano em texto sobre creme */
+
+  /* aresta do destaque de card (DESIGN.md §13.2 item 3) — trocada por
+     contexto: preta em card claro, ciano em card escuro */
+  --edge: var(--ink-900);
+
+  /* --- Tipografia (DESIGN.md §3) ---------------------------------------- */
+  --font-display: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --fs-display: clamp(2.25rem, 10.5vw, 8rem); /* min menor que 11vw@360, senão trava e corta */
+  --fs-h1: clamp(2.25rem, 7vw, 5rem);
+  --fs-h2: clamp(1.85rem, 5vw, 3.25rem);
+  --fs-h3: clamp(1.25rem, 2.6vw, 1.75rem);
+  --fs-lg: clamp(1.05rem, 2vw, 1.3rem);
+  --fs-body: clamp(1rem, 1.5vw, 1.0625rem);
+  --fs-sm: 0.875rem;
+  --fs-eyebrow: 0.75rem;
+
+  /* --- Espaço (DESIGN.md §4.3) ------------------------------------------ */
+  --sp-1: .25rem;
+  --sp-2: .5rem;
+  --sp-3: .75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+  --sp-11: 10rem;
+
+  /* padding vertical de seção — valor literal do DESIGN.md §4.3.
+     Fundo claro pede mais respiro que fundo escuro. */
+  --sec-pad: clamp(5rem, 13vw, 11rem);
+
+  /* --- Container e grid (DESIGN.md §4.1) -------------------------------- */
+  --container: 1200px;
+  --container-wide: 1440px;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+
+  /* --- Raio (DESIGN.md §4.4) -------------------------------------------- */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* --- Movimento (DESIGN.md §7) ----------------------------------------- */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-io: cubic-bezier(.65, .05, .36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 620ms;
+
+  /* --- Camadas (DESIGN.md §13) ------------------------------------------ */
+  --z-base: 1;
+  --z-nav: 80;
+  --z-fab: 90;
+  --z-modal: 100;
+
+  /* --- Altura da navbar (DESIGN.md §6: 64px, encolhe para 56px) --------- */
+  --nav-h: 64px;
+}

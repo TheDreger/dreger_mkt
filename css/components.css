@@ -1,0 +1,1420 @@
+/* ==========================================================================
+   components.css — componentes reutilizáveis (DESIGN.md §5 e §6)
+   Mobile-first: base para 360–430px, breakpoints só para cima.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Superfícies (DESIGN.md §5)
+   Não existe mais .glass no projeto: backdrop-filter sobre creme virava
+   borrão acinzentado, e dentro do bloco preto o especular não pagava o
+   custo. Sobre creme use .paper; dentro do bloco preto, .surface-dark.
+   ========================================================================== */
+
+/* --- superfície dentro do bloco preto ---------------------------------- */
+.surface-dark {
+  position: relative;
+  background: var(--ink-800);
+  border: 1px solid var(--line-light);
+  border-radius: var(--r-lg);
+}
+
+/* --- .paper: o oposto do glass (DESIGN.md §5.2) ------------------------ */
+.paper {
+  position: relative;
+  background: var(--paper-200);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-lg);
+  box-shadow: 0 1px 0 var(--line-dark); /* linha, não sombra */
+}
+
+/* --- Salto no hover (DESIGN.md §12.8) ----------------------------------
+   Interação padrão de card: é resposta a uma ação do usuário, não movimento
+   ambiente. Sobre creme a sombra é preta suave; dentro de bloco preto ela
+   não aparece, então entra um filete ciano para o card se destacar.      */
+.card-lift {
+  transition: transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out);
+}
+
+.card-lift:hover,
+.card-lift:focus-within {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 40px -18px rgba(11, 11, 11, .30);
+}
+
+.card-lift--dark:hover,
+.card-lift--dark:focus-within {
+  box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .6), 0 0 0 1px var(--cyan-500);
+}
+
+/* --- Destaque de aresta (DESIGN.md §13.2) ------------------------------
+   Sombra dura deslocada, sem blur. Coexiste com o salto nos cards de
+   serviço e no de atendimento. Nunca no marquee de portfólio (item 2).  */
+.card {
+  --edge: var(--ink-900);
+  transition: box-shadow var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-8px);
+  box-shadow: 6px 6px 0 var(--edge);
+}
+
+/* aresta + salto na mesma sombra: as duas camadas convivem sem uma apagar
+   a outra na cascata (item 10). Vale para card de servico e de atendimento. */
+.card.card-lift:hover,
+.card.card-lift:focus-within {
+  box-shadow: 6px 6px 0 var(--edge),
+              0 24px 40px -18px rgba(11, 11, 11, .30);
+}
+
+.card.card-lift--dark:hover,
+.card.card-lift--dark:focus-within {
+  box-shadow: 6px 6px 0 var(--edge),
+              0 24px 40px -18px rgba(0, 0, 0, .6),
+              0 0 0 1px var(--cyan-500);
+}
+
+.card--cyan { --edge: var(--cyan-500); }
+
+
+
+/* ==========================================================================
+   2. Botões (DESIGN.md §6)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 48px; /* alvo de toque ≥ 44px — DESIGN.md §9 */
+  padding: var(--sp-4) 28px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  letter-spacing: -.01em;
+  text-align: center;
+  transition: transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out),
+              background-color var(--dur-base) var(--ease-out);
+}
+
+.btn .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.btn:hover .icon { transform: translateX(4px); }
+
+/* CIANO 1 (DESIGN.md §13.2) — botão primário sobre creme.
+   Preenchimento ciano com texto --ink-900 por cima (~11:1). É o principal
+   motivo de o acento existir. Dentro do bloco preto ele volta a ser creme:
+   ciano ali competiria com o rótulo/CTA do card invertido. */
+.btn--primary {
+  background: var(--cyan-500);
+  color: var(--ink-900);
+}
+
+.btn--primary:hover { background: var(--cyan-600); transform: translateY(-2px); }
+.btn--primary:active { background: var(--cyan-600); transform: translateY(0); }
+
+.section--dark .btn--primary,
+.navmenu .btn--primary,
+.cookie .btn--primary,
+.nav.is-over-dark .btn--primary {
+  background: var(--paper-100);
+  color: var(--ink-900);
+}
+
+.section--dark .btn--primary:hover,
+.navmenu .btn--primary:hover,
+.cookie .btn--primary:hover,
+.nav.is-over-dark .btn--primary:hover { background: var(--paper-200); }
+
+/* CIANO 1b (DESIGN.md §13.2) — o CTA final é o ponto mais brilhante da
+   página. Sobre o bloco preto o ciano tem contraste de sobra (~11:1) e
+   nenhum outro elemento ciano divide a dobra com ele. */
+.cta .btn--primary {
+  background: var(--cyan-500);
+  color: var(--ink-900);
+}
+
+.cta .btn--primary:hover { background: var(--cyan-600); }
+
+.btn--lg {
+  min-height: 60px;
+  padding: var(--sp-5) var(--sp-7);
+  font-size: var(--fs-lg);
+}
+
+/* secundário: só borda, na cor do contexto. No hover preenche e inverte. */
+.btn--ghost {
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--r-pill);
+}
+
+.btn--ghost:hover {
+  background: var(--ink-900);
+  color: var(--paper-100);
+}
+
+.section--dark .btn--ghost:hover,
+.navmenu .btn--ghost:hover {
+  background: var(--paper-100);
+  color: var(--ink-900);
+}
+
+/* mobile: CTA único da dobra ocupa a largura toda (DESIGN.md §6) */
+.btn--block { width: 100%; }
+
+@media (min-width: 640px) {
+  .btn--block { width: auto; }
+}
+
+/* ==========================================================================
+   3. Navbar (DESIGN.md §6)
+   ========================================================================== */
+.nav {
+  position: fixed;
+  inset: var(--sp-3) var(--gutter) auto;
+  z-index: var(--z-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  height: var(--nav-h);
+  padding-inline: var(--sp-4);
+  border-radius: var(--r-pill);
+  transition: height var(--dur-base) var(--ease-out),
+              background-color var(--dur-base) var(--ease-out),
+              color var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out);
+}
+
+/* após 80px de scroll: encolhe para 56px */
+.nav.is-scrolled { --nav-h: 56px; }
+
+/* ao entrar num bloco preto a navbar inverte (ScrollTrigger em js/animations.js) */
+.nav.is-over-dark {
+  background: var(--ink-900);
+  border-color: var(--line-light);
+  color: var(--paper-100);
+}
+
+.nav.is-over-dark .nav__links a { color: var(--dim-on-dark); }
+.nav.is-over-dark .nav__links a:hover { color: var(--paper-100); }
+
+
+/* item 1: o wordmark era a única área do header cuja altura não vinha do
+   conteúdo. min-height + align-items:baseline empurravam o texto para o topo
+   da caixa e o tiravam do eixo das âncoras. Agora a altura vem de padding
+   simétrico, então o <a> inteiro centraliza junto com os irmãos.
+   Herda currentColor, então inverte sozinho sobre bloco preto. */
+.nav__logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .18em;
+  margin: 0;
+  padding-block: 13px;      /* 19px de texto + 26px = 45px de alvo de toque */
+  color: inherit;
+  font-size: 19px;          /* mobile */
+  line-height: 1;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+.nav__word { font-weight: 700; }
+
+/* item 1: medido no browser, `align-items: baseline` já assenta DM Mono e
+   DM Sans exatamente na MESMA baseline (51px / 51px em 1280x800). O nudge de
+   -1px que existia aqui era o que tirava o `mkt` do eixo — saiu.
+   O `position: relative` fica, sem deslocamento, só como ponto de ajuste. */
+.nav__word-mono {
+  position: relative;
+  top: 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  /* Medido: --graphite a .6 sobre --paper-200 dá 3,3:1, e este texto tem 22px
+     em peso 500 — abaixo do limite de "texto grande", então o piso é 4,5:1.
+     .73 é onde ele passa; .75 deixa margem para o antialiasing. O tom continua
+     secundário em relação a "dreger", que é o que o desenho pede. */
+  opacity: .75;
+}
+
+.nav__links { display: none; }
+.nav__cta { display: none; }
+
+.nav__actions { display: flex; align-items: center; gap: var(--sp-2); }
+
+/* item 5: o CTA nunca estica na altura do header. Quem encolhe no scroll é
+   o padding do header; o botão mantém o padding interno e só reduz a fonte,
+   com no mínimo 8px de folga acima e abaixo. */
+.nav .btn {
+  align-self: center;
+  height: auto;
+  min-height: 44px;   /* alvo de toque — DESIGN.md §9 */
+  padding-block: 11px;
+  padding-inline: var(--sp-5);
+  font-size: var(--fs-sm);
+  line-height: 1.1;
+  transition: padding var(--dur-base) var(--ease-out),
+              font-size var(--dur-base) var(--ease-out),
+              background-color var(--dur-base) var(--ease-out);
+}
+
+.nav.is-scrolled .btn {
+  min-height: 40px;   /* header de 56px: 44 não caberia com folga */
+  padding-block: 9px;
+  font-size: 13px;
+}
+
+/* botão hambúrguer */
+.nav__burger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  color: inherit;
+}
+
+.nav__burger span {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform var(--dur-base) var(--ease-out),
+              opacity var(--dur-fast) linear;
+}
+
+.nav__burger span + span { margin-top: 5px; }
+
+.nav__burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav__burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+.nav__burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* menu fullscreen mobile — abre com clipPath circular a partir do botão */
+.navmenu {
+  position: fixed;
+  inset: 0;
+  /* acima do botão flutuante, senão o WhatsApp fica por cima do menu */
+  z-index: calc(var(--z-fab) + 1);
+  height: 100dvh;             /* dvh, não vh: a barra do iOS come o vh */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--sp-2);
+  padding: calc(var(--sp-8) + env(safe-area-inset-top)) var(--gutter)
+           calc(var(--sp-7) + env(safe-area-inset-bottom));
+  border-radius: 0;
+  background: var(--ink-900);
+  color: var(--paper-on-dark);
+  visibility: hidden;
+  clip-path: circle(0% at var(--cx, 88%) var(--cy, 40px));
+}
+
+/* fechar: fica colado no topo do painel enquanto a lista rola */
+.navmenu__close {
+  position: sticky;
+  top: 0;
+  align-self: flex-end;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--sp-4);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-light);
+  background: var(--ink-900);
+  color: var(--paper-100);
+  z-index: 2;
+}
+
+.navmenu__close:hover { background: var(--ink-700); }
+
+.navmenu[data-open='true'] { visibility: visible; }
+
+/* menor que antes: com 5 âncoras + CTA + linha de contato, o tamanho
+   anterior estourava a tela em 360x800 e cortava os últimos itens */
+.navmenu__link {
+  font-size: clamp(1.5rem, 7vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  color: var(--paper-100);
+  padding-block: var(--sp-3);   /* alvo de toque ≥ 44px */
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.navmenu__link:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+.navmenu__meta {
+  margin-top: auto;
+  padding-top: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 1024px) {
+  .nav { padding-inline: var(--sp-5); }
+  .nav__logo { font-size: 22px; }
+
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-5);
+  }
+
+  .nav__links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;   /* alvo de toque — DESIGN.md §9 */
+    min-width: 44px;    /* “FAQ” e “Sobre” são curtos demais sem isto */
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .nav__links a:hover { color: var(--ink-900); }
+
+  .nav__cta { display: inline-flex; }
+  .nav__burger { display: none; }
+  .navmenu { display: none; }
+}
+
+/* ==========================================================================
+   4. Card de pilar (DESIGN.md §6)
+   ========================================================================== */
+.pillar {
+  padding: var(--sp-6);
+  transform-style: preserve-3d;
+  /* precisa listar transform: esta regra vem depois de .card-lift no arquivo
+     e, sem o transform aqui, o salto do item 10 acontecia sem easing. */
+  transition: box-shadow var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+}
+
+.pillar__icon {
+  color: var(--paper-100);
+  margin-bottom: var(--sp-5);
+}
+
+.pillar h3 { margin-bottom: var(--sp-3); color: var(--paper-100); }
+.pillar p { color: var(--paper-on-dark); }
+
+/* ==========================================================================
+   5. Card de serviço (DESIGN.md §6)
+   ========================================================================== */
+/* rótulo mono → título em caps → descrição → CTA colado na base.
+   Todos os cards do grid com a mesma altura. */
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  text-align: left;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+}
+
+.service__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+.service__thumb {
+  aspect-ratio: 1 / 1; /* as imagens de serviço são quadradas (1200x1200) */
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--paper-300);
+}
+
+.service__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service__thumb.ph { border-radius: var(--r-md); }
+
+.service h3 {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.service p { color: var(--graphite); font-size: var(--fs-sm); }
+
+.service__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: auto;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line-dark);
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-900);
+}
+
+.service__more .icon { width: 16px; height: 16px; transition: transform var(--dur-base) var(--ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  .service:hover .service__more .icon { transform: translateX(4px); }
+}
+
+/* UM card invertido por grid — o serviço principal (DESIGN.md §12.6) */
+.service--invert {
+  background: var(--ink-900);
+  border-color: var(--ink-900);
+  color: var(--paper-on-dark);
+  box-shadow: 0 1px 0 var(--line-dark);
+}
+
+.service--invert h3 { color: var(--paper-100); }
+.service--invert p { color: var(--paper-on-dark); }
+.service--invert .service__thumb { background: var(--ink-700); }
+
+/* CIANO 4 (DESIGN.md §13.2) — rótulo e CTA do card invertido.
+   Texto ciano só é permitido porque o fundo aqui é preto (~10:1). */
+.service--invert .service__label { color: var(--cyan-500); }
+
+.service--invert .service__more {
+  color: var(--cyan-500);
+  border-top-color: var(--line-light);
+}
+
+
+
+/* ==========================================================================
+   6. Modal (DESIGN.md §6 · acessibilidade §9)
+   ========================================================================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: end center;
+  visibility: hidden;
+}
+
+.modal[data-open='true'] { visibility: visible; }
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 11, 11, .55);
+  opacity: 0;
+}
+
+.modal__card {
+  position: relative;
+  display: flex;              /* cabeçalho fixo · corpo rolável · CTA fixo */
+  flex-direction: column;
+  width: 100%;
+  max-width: 720px;
+  max-height: min(88dvh, 900px);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--paper-100);
+  border: 1px solid var(--line-dark-strong);
+  opacity: 0;
+  overflow: hidden;           /* o scroll é do .modal__body, não do card */
+}
+
+/* --- banner (item 4): UMA imagem no topo, largura total do painel -------
+   Fica fora da área rolável, junto do cabeçalho. No mobile ganha um teto de
+   altura para não comer a tela toda; o object-fit: cover corta em vez de
+   deformar. Vazio (modais de projeto) ele some por completo.            */
+.modal__banner {
+  flex: none;
+  aspect-ratio: 16 / 9;
+  /* teto de altura: em painel largo o 16/9 puro comia quase toda a altura
+     útil do card e sobrava um corpo rolável de ~30px. O object-fit: cover
+     corta em vez de deformar. */
+  max-height: min(30dvh, 260px);
+  overflow: hidden;
+  background: var(--paper-300);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+
+.modal__banner:empty { display: none; }
+
+.modal__banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- cabeçalho fixo ---------------------------------------------------- */
+.modal__head {
+  flex: none;
+  position: relative;
+  padding: var(--sp-6) var(--sp-5) var(--sp-4);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.modal__close {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--sp-4);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: var(--paper-300);
+  border: 1px solid var(--line-dark);
+  color: var(--ink-900);
+  z-index: 2;
+}
+
+.modal__close:hover { background: var(--ink-900); color: var(--paper-100); }
+
+.modal__eyebrow { margin-bottom: var(--sp-3); }
+.modal__title { padding-right: 52px; font-size: var(--fs-h3); }
+
+/* --- corpo rolável ----------------------------------------------------- */
+/* item 3: ÚNICO elemento rolável do modal. O `data-lenis-prevent` no HTML
+   tira o Lenis do caminho da roda do mouse - sem ele o `lenis.stop()` comia
+   o evento antes de chegar aqui e o painel não rolava.                   */
+.modal__body {
+  flex: 1 1 auto;
+  min-height: 0;              /* sem isto o flex não deixa o filho rolar */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: var(--sp-5);
+}
+
+/* --- CTA fixo ---------------------------------------------------------- */
+.modal__foot {
+  flex: none;
+  padding: var(--sp-4) var(--sp-5) calc(var(--sp-5) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line-dark);
+  background: var(--paper-100);
+}
+
+.modal__lead { color: var(--muted); margin-bottom: var(--sp-5); }
+
+/* --- galeria ------------------------------------------------------------
+   Com uma imagem só ela ocupa a largura toda; com duas ou mais vira faixa
+   com scroll horizontal e snap. Altura sempre por aspect-ratio, nunca
+   livre — senão o card cresce sem limite.                                */
+.modal__gallery {
+  display: grid;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+
+.modal__gallery:empty { display: none; margin: 0; }
+
+.modal__gallery > * {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  background: var(--paper-300);
+  aspect-ratio: 16 / 10;      /* padrão; as variantes abaixo sobrescrevem */
+}
+
+.modal__gallery img,
+.modal__gallery video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  /* o raio também na mídia: o clip do pai pode se perder enquanto o card do
+     modal escala na abertura, e aí o canto voltava a ser vivo */
+  border-radius: inherit;
+}
+
+/* Modal de projeto: a gravação do celular, sozinha e centralizada.
+   Peça vertical (9/16) em largura total viraria uma coluna de ~1280px de
+   altura, então ela é limitada pela ALTURA e a largura vem do aspect-ratio. */
+.modal__gallery--phone { justify-items: center; }
+
+.modal__gallery--phone > * {
+  aspect-ratio: 9 / 16;
+  height: min(46dvh, 420px);
+  width: auto;
+  max-width: 100%;
+}
+
+.modal__gallery--phone video,
+.modal__gallery--phone img { object-position: top center; }
+
+/* proporções fixas — valem para <img>, <video> e para o placeholder .ph */
+.ph--wide { aspect-ratio: 16 / 10; }
+.ph--tall { aspect-ratio: 9 / 16; }
+.ph--shot { aspect-ratio: 1600 / 742; }
+.ph--square { aspect-ratio: 1 / 1; }
+
+.modal__list { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+
+.modal__list li {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  color: var(--graphite);
+}
+
+.modal__list .icon { width: 20px; height: 20px; color: var(--ink-900); margin-top: 3px; }
+
+.modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line-dark);
+  color: var(--muted);
+}
+
+.modal__meta b { color: var(--ink-900); font-weight: 500; }
+
+/* --- mobile: ocupa a tela toda, com folga segura ----------------------- */
+@media (max-width: 639px) {
+  .modal__card {
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .modal__head { padding-top: calc(var(--sp-5) + env(safe-area-inset-top)); }
+
+  /* a tela é curta: o banner cede espaço para a lista, que é o que decide */
+  .modal__banner { max-height: 24dvh; border-radius: 0; }
+}
+
+@media (min-width: 640px) {
+  .modal { place-items: center; }
+
+  .modal__card {
+    width: calc(100% - var(--gutter) * 2);
+    border-radius: var(--r-lg);
+  }
+
+  .modal__head { padding: var(--sp-6) var(--sp-7) var(--sp-4); }
+  .modal__body { padding: var(--sp-6) var(--sp-7); }
+  .modal__foot { padding: var(--sp-4) var(--sp-7) var(--sp-6); }
+  .modal__title { font-size: var(--fs-h2); }
+}
+
+/* ==========================================================================
+   7. Acordeão FAQ (DESIGN.md §6)
+   ========================================================================== */
+.faq__item { border-bottom: 1px solid var(--line-dark); }
+
+.faq__btn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  width: 100%;
+  padding: var(--sp-5) 0;
+  text-align: left;
+  color: var(--ink-900);
+}
+
+.faq__num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  padding-top: .35em;
+  flex: none;
+}
+
+.faq__q {
+  flex: 1;
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+
+.faq__plus {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: .2em;
+  color: currentColor;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.faq__btn[aria-expanded='true'] .faq__plus { transform: rotate(45deg); }
+
+.faq__panel { overflow: hidden; height: 0; }
+
+.faq__panel > div {
+  padding: 0 0 var(--sp-5) 0;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .faq__panel > div { padding-left: calc(var(--sp-4) + 3ch); }
+}
+
+/* ==========================================================================
+   8. Marquee de portfólio (DESIGN.md §6)
+   ========================================================================== */
+/* overflow-y visível para o card poder saltar sem ser cortado (item 2);
+   o corte horizontal continua, via clip. */
+.marquee {
+  position: relative;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-block: var(--sp-4);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  gap: var(--sp-4);
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee + .marquee { margin-top: var(--sp-4); }
+
+/* Card de projeto: salto, nunca aresta (DESIGN.md §12.8) */
+.pcard {
+  flex: 0 0 auto;
+  width: 260px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  /* só para o anel de foco seguir a forma do card; a sombra do salto mora
+     no `.pcard__shot` (ver abaixo). */
+  border-radius: var(--r-md);
+  transition: transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out);
+  will-change: transform;
+}
+
+/* item 2: salto no lugar da aresta. O :focus-within fica FORA do @media
+   hover - teclado tambem precisa do destaque em tela sem ponteiro fino.
+
+   A SOMBRA SAI DO `.pcard__shot`, nao do `.pcard`: o card inclui o nome e o
+   nicho embaixo da imagem, entao uma sombra na border box do card desenhava
+   um retangulo grande e de canto vivo por tras de duas linhas de texto solto
+   - o efeito "bruto". Presa a imagem, ela segue o raio de 12px e o que salta
+   e o print do projeto, que e o ponto. */
+.pcard:focus-within,
+.pcard:focus-within .pcard__shot { z-index: 2; }
+
+.pcard:focus-within { transform: translateY(-10px) scale(1.025); }
+
+.pcard:focus-within .pcard__shot {
+  box-shadow: 0 28px 48px -20px rgba(11, 11, 11, .35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pcard:hover {
+    transform: translateY(-10px) scale(1.025);
+    z-index: 2;
+  }
+
+  .pcard:hover .pcard__shot {
+    box-shadow: 0 28px 48px -20px rgba(11, 11, 11, .35);
+  }
+}
+
+.pcard__shot {
+  position: relative;
+  aspect-ratio: 1600 / 742; /* proporção real dos posters do portfólio */
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  background: var(--paper-300);
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+
+/* ÚNICA foto colorida da página: a cor ali é do trabalho do cliente,
+   e o card funciona como moldura (DESIGN.md §8). */
+.pcard__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: inherit;   /* idem: o canto não pode sumir durante o salto */
+}
+.pcard__shot .ph { height: 100%; border: 0; border-radius: 0; }
+
+.pcard__name { font-size: var(--fs-sm); font-weight: 500; color: var(--ink-900); }
+
+.pcard__niche {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  color: var(--muted);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+
+
+@media (min-width: 640px) { .pcard { width: 340px; } }
+@media (min-width: 1024px) { .pcard { width: 420px; } }
+
+/* ==========================================================================
+   9. Item de processo (DESIGN.md §6)
+   ========================================================================== */
+.steps { position: relative; }
+
+/* trilho + linha de progresso preenchida pelo scroll */
+.steps__rail {
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line-dark);
+}
+
+.steps__fill {
+  position: absolute;
+  inset: 0;
+  /* CIANO 5 (DESIGN.md §13.2) — barra de progresso */
+  background: var(--cyan-500);
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+
+.step {
+  position: relative;
+  padding: var(--sp-5) 0 var(--sp-5) var(--sp-6);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.step__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  width: 100%;
+  text-align: left;
+  color: var(--ink-900);
+}
+
+/* marcador quadrado sólido (DESIGN.md §6) */
+.step__dot {
+  position: absolute;
+  left: -2px;
+  top: calc(var(--sp-5) + .45em);
+  width: 12px;
+  height: 12px;
+  background: var(--paper-300);
+  border: 1px solid var(--line-dark-strong);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.step.is-active .step__dot {
+  background: var(--ink-900);
+  border-color: var(--ink-900);
+}
+
+.step__num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.step__title {
+  display: block;
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  margin-top: var(--sp-2);
+}
+
+.step__chev {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  color: currentColor;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.step__head[aria-expanded='true'] .step__chev { transform: rotate(45deg); }
+
+.step__panel { overflow: hidden; height: 0; }
+.step__panel > p { color: var(--muted); padding-top: var(--sp-3); }
+
+/* desktop: sem acordeão, dois blocos lado a lado, tudo aberto */
+@media (min-width: 1024px) {
+  .step {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--sp-6);
+    align-items: start;
+    padding-left: var(--sp-7);
+  }
+  .step__chev { display: none; }
+  .step__panel { height: auto; }
+  .step__panel > p { padding-top: 0; }
+}
+
+/* ==========================================================================
+   10. Medidor de performance (seção Velocidade)
+   ========================================================================== */
+.gauge {
+  display: grid;
+  place-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+  text-align: center;
+}
+
+.gauge__ring { position: relative; width: min(240px, 62vw); }
+.gauge__ring svg { width: 100%; height: auto; transform: rotate(-90deg); }
+
+.gauge__track { fill: none; stroke: var(--line-dark-strong); stroke-width: 10; }
+
+/* CIANO 5 (DESIGN.md §13.2) — arco do medidor. Sem gradiente (§2.1). */
+.gauge__bar {
+  fill: none;
+  stroke: var(--cyan-500);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.gauge__value {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font-size: clamp(2.5rem, 12vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1;
+  color: var(--ink-900);
+}
+
+.gauge__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   11. Botão flutuante de WhatsApp (DESIGN.md §6)
+   ========================================================================== */
+.fab {
+  position: fixed;
+  right: var(--gutter);
+  /* `--cookie-h` é posto pelo initCookie (js/main.js) com a altura real da
+     faixa de cookies. Sem faixa vale 0 e o botão fica onde sempre esteve. */
+  bottom: calc(var(--sp-5) + var(--cookie-h, 0px));
+  z-index: var(--z-fab);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-pill);
+  background: var(--ink-900);
+  border: 1px solid var(--line-dark);
+  color: var(--paper-100);
+  transition: background var(--dur-base) var(--ease-out),
+              color var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out),
+              opacity var(--dur-base) var(--ease-out),
+              bottom var(--dur-slow) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+}
+
+.fab .icon { stroke: none; fill: currentColor; width: 26px; height: 26px; }
+
+/* escondido enquanto a hero está na tela (js/main.js → initFab) */
+.fab.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(.85);
+}
+
+/* enquanto o menu fullscreen ou um modal estão abertos, o FAB sai da frente */
+body.is-locked .fab {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* sobre um bloco preto o botão inverte, senão some no fundo.
+   Usa a zona do RODAPÉ, não a da navbar: o FAB mora embaixo. */
+.is-dark-bottom .fab {
+  background: var(--paper-100);
+  border-color: var(--line-light);
+  color: var(--ink-900);
+}
+
+/* sem pulso colorido: só uma escala sutil 1 → 1.04 (DESIGN.md §6) */
+.fab { animation: fab-pulse 6s var(--ease-out) infinite; }
+
+@keyframes fab-pulse {
+  0%, 88%, 100% { transform: scale(1); }
+  94% { transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab { animation: none; }
+}
+
+/* ==========================================================================
+   12. Barra de ordem numerada (DESIGN.md §12.4)
+   Resumo do processo, logo abaixo da hero. Desktop em linha única;
+   mobile com rolagem horizontal e snap — nunca empilhado em 5 linhas.
+   ========================================================================== */
+.order {
+  padding: var(--sp-5);
+}
+
+.order__label {
+  display: block;
+  margin-bottom: var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Dica de arraste (mobile). Fica escondida por padrão: quem liga é o
+   `initOrderBar` em js/main.js, que só põe `.is-scrollable` no card quando a
+   fileira realmente transborda. Assim ela nunca mente para o usuário. */
+.order__hint {
+  display: none;
+  align-items: center;
+  /* alinhada à direita de propósito: encosta no mesmo canto onde o fade
+     esconde o próximo passo, então ela aponta para onde o dedo tem que ir —
+     e para de ser lida como uma terceira linha do rótulo acima. */
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.order.is-scrollable .order__hint { display: flex; }
+
+/* chegou no fim: não há mais nada escondido, a dica sai junto com o fade */
+.order.is-end .order__hint { opacity: 0; }
+
+.order__hint .icon {
+  width: 16px;
+  height: 16px;
+  animation: order-nudge 1.8s var(--ease-io) infinite;
+}
+
+/* empurrãozinho horizontal de 4px - o mesmo vocabulário do `.btn:hover .icon`,
+   só que contínuo, porque aqui ninguém passou o dedo ainda. */
+@keyframes order-nudge {
+  0%, 55%, 100% { transform: translateX(0); }
+  75%           { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order__hint .icon { animation: none; }
+}
+
+.order__list {
+  display: flex;
+  gap: var(--sp-5);
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  /* sangra ate a borda do card e devolve o gutter interno como padding,
+     senao o primeiro e o ultimo passo colam na parede */
+  margin-inline: calc(var(--sp-5) * -1);
+  padding-inline: var(--sp-5);
+}
+
+.order__list::-webkit-scrollbar { display: none; }
+
+/* item 6: largura por conteudo com piso de 190px - com `flex: 0 0 66%` os
+   cinco passos ficavam presos em duas telas e o resto sumia. */
+.order__step {
+  flex: 0 0 auto;
+  min-width: 190px;
+  max-width: 240px;
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: var(--sp-3);
+  align-items: start;
+}
+
+/* dica visual de que a fileira continua: fade do creme do card para
+   transparente na borda direita. Some no desktop, onde nao ha rolagem. */
+.order { position: relative; overflow: hidden; }
+
+.order::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: var(--sp-7);
+  pointer-events: none;
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+  background: linear-gradient(90deg, rgba(244, 239, 224, 0), var(--paper-200));
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+/* chegou no fim da fileira: não há mais nada escondido, a dica sai */
+.order.is-end::after { opacity: 0; }
+
+/* CIANO 3 (DESIGN.md §13.2) — quadrado numerado: fundo ciano, número preto */
+.order__num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--cyan-500);
+  color: var(--ink-900);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.order__title {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-900);
+}
+
+.order__sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+@media (min-width: 1024px) {
+  .order { padding: var(--sp-6) var(--sp-7); overflow: visible; }
+  .order::after,
+  .order .order__hint { display: none; }
+  .order__label { margin-bottom: var(--sp-5); }
+
+  .order__list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--sp-5);
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .order__step { flex: initial; min-width: 0; max-width: none; }
+}
+
+/* ==========================================================================
+   13. Nota de rodapé em card (DESIGN.md §12.7)
+   ========================================================================== */
+.note {
+  padding: var(--sp-6);
+}
+
+.note p {
+  max-width: 68ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.note b {
+  color: var(--ink-900);
+  font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+  .note { padding: var(--sp-7); }
+}
+
+/* ==========================================================================
+   14. Card de atendimento (item 11)
+   O card estava vazio demais: faixa ciano no topo, icone em quadrado e
+   garantias em pill dao peso sem inventar secao nova.
+   ========================================================================== */
+/* CIANO 6 (DESIGN.md 13.2) - filete de preenchimento sobre creme, sem texto
+   por cima: passa na regra de contraste da 13.1. */
+.care__ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--cyan-500);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+
+.care__ico {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-md);
+  background: var(--paper-300);
+  color: var(--ink-900);
+}
+
+.care__ico .icon { width: 40px; height: 40px; }
+
+.care__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin-top: var(--sp-2);
+}
+
+.care__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+@media (min-width: 640px) {
+  .care__actions {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
+  }
+}
+
+/* ==========================================================================
+   15. prefers-reduced-motion (DESIGN.md 7 e 12.8)
+   Fica no FIM do arquivo de propósito: as regras compostas de salto
+   (.card.card-lift:hover) têm especificidade maior que as simples, então um
+   bloco no topo não as apagaria. Aqui a ordem da cascata resolve.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .card-lift,
+  .card-lift:hover,
+  .card-lift:focus-within,
+  .card,
+  .card:hover,
+  .card:focus-within,
+  .card.card-lift:hover,
+  .card.card-lift:focus-within,
+  .card.card-lift--dark:hover,
+  .card.card-lift--dark:focus-within,
+  .card-lift--dark:hover,
+  .card-lift--dark:focus-within,
+  .pcard,
+  .pcard:hover,
+  .pcard:focus-within,
+  .pcard:hover .pcard__shot,
+  .pcard:focus-within .pcard__shot {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   16. Aviso de cookies (LGPD)
+   Bloco preto do design system, nada de cor nova. Entra deslizando de baixo,
+   uma vez só; `Entendi` grava a escolha e ela não volta.
+   ========================================================================== */
+.cookie {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* acima do FAB, abaixo do modal: com um modal aberto a faixa fica atrás do
+     backdrop, que é onde ela deve estar */
+  z-index: calc(var(--z-fab) + 5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--gutter) calc(var(--sp-3) + env(safe-area-inset-bottom));
+  background: var(--ink-900);
+  border-top: 1px solid var(--line-light);
+  color: var(--paper-on-dark);
+  font-size: var(--fs-sm);
+  transform: translateY(100%);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.cookie.is-visible { transform: translateY(0); }
+
+.cookie__text {
+  max-width: 76ch;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--paper-on-dark);
+}
+
+/* botão compacto: um aviso de cookie não pode ter o mesmo peso visual de um
+   CTA. Mantém 44px de alvo de toque, que é o piso da §9. */
+.cookie__ok {
+  flex: none;
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-5);
+  font-size: var(--fs-sm);
+}
+
+/* menu ou modal aberto: a faixa sai da frente junto com o FAB */
+body.is-locked .cookie {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .cookie {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-6);
+    padding-block: var(--sp-3);
+  }
+
+  /* o FAB mora no canto direito: a faixa não deixa o botão ficar embaixo dele */
+  .cookie__ok { margin-right: calc(56px + var(--sp-4)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie { transition: none; }
+}

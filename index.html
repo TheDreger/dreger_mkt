@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FCF9EF">
+
+<!-- Handshake com a Meta antes do pixel: `connect.facebook.net` serve o
+     fbevents.js e `www.facebook.com` recebe os beacons /tr de cada evento.
+     Ficam ANTES do snippet para o DNS/TLS já estar resolvido quando ele
+     pedir o script. -->
+<link rel="preconnect" href="https://connect.facebook.net" crossorigin>
+<link rel="preconnect" href="https://www.facebook.com" crossorigin>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1969205817041828');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1969205817041828&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<title>Dreger — Criação de sites e landing pages | @dregermkt</title>
+<meta name="description" content="Crio site e landing page para quem vende serviço: advogado, clínica, contador, arquiteto, prestador local. Escrevo a copy, desenho e programo do zero. Atendo o Brasil inteiro.">
+<link rel="canonical" href="https://www.dregermkt.com.br/">
+
+<!-- Open Graph / redes -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="@dregermkt">
+<meta property="og:title" content="Dreger — Sites e landing pages que fazem seu cliente confiar em você">
+<meta property="og:description" content="Copy escrita, página desenhada e programada por mim. Você só atende quem chega.">
+<meta property="og:url" content="https://www.dregermkt.com.br/">
+<meta property="og:image" content="https://www.dregermkt.com.br/assets/img/og-image.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dreger — Criação de sites e landing pages">
+<meta name="twitter:description" content="Escrevo a copy, desenho e programo a página do zero.">
+<meta name="twitter:image" content="https://www.dregermkt.com.br/assets/img/og-image.webp">
+
+<!-- Ícones. Ordem importa: o browser fica com o PRIMEIRO formato que entende,
+     então o SVG (nítido em qualquer densidade) vem antes do .ico, que é o
+     fallback para Safari antigo e para o atalho no Windows. -->
+<link rel="icon" href="assets/svg/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Fontes servidas pelo próprio domínio (css/fonts.css explica o porquê).
+     O preload é só das DUAS faces que o primeiro paint usa: DM Sans 700 latin
+     para o h1 (que é o elemento de LCP) e DM Sans 400 latin para o corpo. As
+     outras oito entram por unicode-range quando forem precisas. `crossorigin`
+     é obrigatório mesmo sendo mesma origem: fonte é sempre requisição CORS, e
+     sem ele o browser baixa o arquivo duas vezes. -->
+<link rel="preload" href="assets/fonts/dm-sans-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- CSS: ordem obrigatória — fontes → tokens → base → components → sections -->
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sections.css">
+
+<!-- marca a página como "JS ligado" antes da primeira pintura, para os reveals -->
+<script>document.documentElement.classList.add('js');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Dreger — @dregermkt",
+  "alternateName": "dregermkt",
+  "description": "Criação de sites e landing pages de conversão para profissionais liberais e negócios de serviço. Tráfego pago (Meta Ads) como serviço complementar.",
+  "url": "https://www.dregermkt.com.br/",
+  "image": "https://www.dregermkt.com.br/assets/img/og-image.webp",
+  "logo": "https://www.dregermkt.com.br/assets/svg/logo-dregermkt.svg",
+  "telephone": "+5511993459024",
+  "priceRange": "$$",
+  "founder": { "@type": "Person", "name": "Danilo Dreger", "jobTitle": "Web designer e desenvolvedor" },
+  "areaServed": "BR",
+  "sameAs": [
+    "https://www.instagram.com/dregermkt",
+    "https://wa.me/5511993459024"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Serviços",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Landing page de conversão" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Site institucional" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tráfego pago (Meta Ads)" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Manutenção mensal" } }
+    ]
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Quanto tempo leva?", "acceptedAnswer": { "@type": "Answer", "text": "Landing page: de 3 a 7 dias, dependendo do projeto. Site institucional: de 7 a 15 dias, dependendo do projeto. Tráfego pago: anúncio no ar em 7 dias. O prazo conta a partir do briefing preenchido." } },
+    { "@type": "Question", "name": "Posso pedir alterações?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Duas rodadas de ajuste estão inclusas no prazo do projeto." } },
+    { "@type": "Question", "name": "Domínio e hospedagem estão inclusos?", "acceptedAnswer": { "@type": "Answer", "text": "Não, e é de propósito: eles ficam no seu nome e no seu CPF. Eu indico onde contratar e configuro tudo." } },
+    { "@type": "Question", "name": "Você também cuida do anúncio?", "acceptedAnswer": { "@type": "Answer", "text": "Cuido. Posso fazer só a página, só o tráfego, ou os dois juntos. A verba do anúncio varia conforme o cliente e o objetivo, é paga direto à Meta, e a gente define o valor junto antes de começar." } },
+    { "@type": "Question", "name": "Preciso mandar os textos e as fotos?", "acceptedAnswer": { "@type": "Answer", "text": "Os textos são por minha conta: eu escrevo a página inteira a partir do briefing. Fotos suas do trabalho ajudam muito, mas se não tiver, eu resolvo com banco de imagem." } },
+    { "@type": "Question", "name": "Como funciona o pagamento?", "acceptedAnswer": { "@type": "Answer", "text": "Metade para começar e metade na entrega, por Pix ou cartão. Sem fidelidade e sem mensalidade obrigatória." } },
+    { "@type": "Question", "name": "E depois que o site entra no ar?", "acceptedAnswer": { "@type": "Answer", "text": "Você recebe 30 dias de suporte junto com a entrega. Depois disso eu cuido da manutenção por mês, se você quiser: atualização de texto e foto, monitoramento de velocidade, backup e certificado em dia. É opcional e sem fidelidade." } },
+    { "@type": "Question", "name": "Quanto custa?", "acceptedAnswer": { "@type": "Answer", "text": "Depende do escopo. Me chama no WhatsApp com duas linhas sobre o seu negócio que eu te passo um orçamento no mesmo dia." } }
+  ]
+}
+</script>
+</head>
+
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ==========================================================================
+     NAVBAR (3.1)
+     ========================================================================== -->
+<header>
+  <nav class="nav paper" id="nav" aria-label="Navegação principal">
+    <a class="nav__logo" href="#topo" aria-label="dregermkt — voltar ao topo">
+      <span class="nav__word">dreger</span><span class="nav__word-mono">mkt</span>
+    </a>
+
+    <ul class="nav__links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#processo">Processo</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+
+    <div class="nav__actions">
+      <a class="btn btn--primary nav__cta" data-wa="header">Quero meu orçamento</a>
+
+      <button class="nav__burger" id="burger" type="button"
+              aria-expanded="false" aria-controls="navmenu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- menu fullscreen mobile -->
+  <div class="navmenu" id="navmenu" data-open="false" aria-hidden="true">
+    <button class="navmenu__close" id="navmenu-close" type="button" aria-label="Fechar menu">
+      <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-fechar"/></svg>
+    </button>
+    <a class="navmenu__link" href="#servicos">Serviços</a>
+    <a class="navmenu__link" href="#processo">Processo</a>
+    <a class="navmenu__link" href="#portfolio">Portfólio</a>
+    <a class="navmenu__link" href="#sobre">Sobre</a>
+    <a class="navmenu__link" href="#faq">FAQ</a>
+    <div class="navmenu__meta">
+      <a class="btn btn--primary btn--block" data-wa="header">Quero meu orçamento</a>
+      <span class="mono mono-dim">Resposta no mesmo dia · Fala direto comigo</span>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ========================================================================
+       3.2 HERO — tipografia pura (DESIGN.md §2.5): sem WebGL, sem orbe
+       ======================================================================== -->
+  <section class="hero" id="topo" aria-labelledby="hero-title">
+    <div class="container hero__inner" id="hero-content">
+      <p class="eyebrow hero__eyebrow" data-hero="1">Criação de sites e landing pages</p>
+
+      <h1 data-hero="2" id="hero-title">
+        Sites e landing pages que fazem seu cliente <span class="mark">confiar</span> em você antes do primeiro contato.
+      </h1>
+
+      <p class="hero__lead" data-hero="3">
+        Quem vende serviço perde cliente antes de conversar com ele. Eu escrevo a copy, desenho e programo a página que resolve isso.
+      </p>
+
+      <div class="hero__ctas" data-hero="4">
+        <a class="btn btn--primary btn--block" data-wa="hero">
+          Quero minha página
+          <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-seta"/></svg>
+        </a>
+        <a class="btn btn--ghost btn--block" href="#portfolio">Ver projetos</a>
+      </div>
+
+      <ul class="hero__proof" data-hero="5">
+        <li class="pill">+15 projetos entregues</li>
+        <li class="pill">Fala direto comigo</li>
+        <li class="pill">Resposta no mesmo dia</li>
+      </ul>
+    </div>
+
+    <div class="noise" aria-hidden="true"></div>
+  </section>
+
+  <!-- ========================================================================
+       BARRA DE ORDEM (nova) — resumo do processo (DESIGN.md §12.4)
+       ======================================================================== -->
+  <section class="orderbar" aria-labelledby="ordem-h">
+    <div class="container">
+      <div class="order paper reveal">
+        <h2 class="order__label" id="ordem-h">Se você está começando agora, a ordem é esta</h2>
+
+        <!-- dica de arraste: só aparece no mobile, e só enquanto a fileira
+             realmente rola (a classe vem do initOrderBar em js/main.js).
+             aria-hidden porque quem usa teclado ou leitor de tela já recebe o
+             mesmo recado pelo aria-label do próprio <ol>. -->
+        <p class="order__hint" aria-hidden="true">
+          Arraste para o lado
+          <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-seta"/></svg>
+        </p>
+
+        <ol class="order__list">
+          <li class="order__step">
+            <span class="order__num" aria-hidden="true">1</span>
+            <span>
+              <span class="order__title">Briefing</span>
+              <span class="order__sub">entendo o seu público</span>
+            </span>
+          </li>
+          <li class="order__step">
+            <span class="order__num" aria-hidden="true">2</span>
+            <span>
+              <span class="order__title">Copy</span>
+              <span class="order__sub">escrevo antes de desenhar</span>
+            </span>
+          </li>
+          <li class="order__step">
+            <span class="order__num" aria-hidden="true">3</span>
+            <span>
+              <span class="order__title">Design</span>
+              <span class="order__sub">layout sob medida</span>
+            </span>
+          </li>
+          <li class="order__step">
+            <span class="order__num" aria-hidden="true">4</span>
+            <span>
+              <span class="order__title">Build</span>
+              <span class="order__sub">código próprio e rápido</span>
+            </span>
+          </li>
+          <li class="order__step">
+            <span class="order__num" aria-hidden="true">5</span>
+            <span>
+              <span class="order__title">No ar</span>
+              <span class="order__sub">domínio, pixel e treino</span>
+            </span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3.3 PORTFÓLIO — marquee de duas fileiras
+       NOTA: confira o nicho de cada projeto antes de publicar (ASSETS.md §5).
+       ======================================================================== -->
+  <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-h">
+    <div class="container">
+      <div class="divider reveal">
+        <h2 id="portfolio-h">Meus projetos</h2>
+      </div>
+      <p class="section__intro reveal">Negócios que agora explicam o próprio trabalho sem depender de você repetir tudo no WhatsApp.</p>
+    </div>
+
+    <div class="portfolio__rows" id="marquee-root">
+      <div class="marquee" data-dir="-1">
+        <div class="marquee__track">
+          <button class="pcard" type="button" data-project="01">
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-01-instituto-barbato.webp" alt="Página de Instituto Barbato aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__name">Instituto Barbato</span>
+            <span class="pcard__niche">Saúde</span>
+          </button>
+          <button class="pcard" type="button" data-project="02">
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-02-metodo-impacto.webp" alt="Página de Método Impacto aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__name">Método Impacto</span>
+            <span class="pcard__niche">Infoproduto</span>
+          </button>
+          <button class="pcard" type="button" data-project="03">
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-03-grupo-xadrez.webp" alt="Página de Grupo Xadrez aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__name">Grupo Xadrez</span>
+            <span class="pcard__niche">Serviços</span>
+          </button>
+          <button class="pcard" type="button" data-project="04">
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-04-deivide-bartholomeu.webp" alt="Página de Deivide Bartholomeu aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__name">Deivide Bartholomeu</span>
+            <span class="pcard__niche">Marca pessoal</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="marquee" data-dir="1">
+        <div class="marquee__track">
+          <button class="pcard" type="button" data-project="05">
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-05-barbato-bio.webp" alt="Página de Barbato Bio aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__name">Barbato Bio</span>
+            <span class="pcard__niche">Saúde</span>
+          </button>
+          <button class="pcard" type="button" data-project="06">
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-06-estetica-zezinho.webp" alt="Página de Estética Zezinho aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__name">Estética Zezinho</span>
+            <span class="pcard__niche">Estética automotiva</span>
+          </button>
+          <button class="pcard" type="button" data-project="07">
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-07-gabriela-guimaraes.webp" alt="Página de Gabriela Guimarães Makeup aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__name">Gabriela Guimarães Makeup</span>
+            <span class="pcard__niche">Beleza</span>
+          </button>
+          <button class="pcard" type="button" data-project="08">
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-08-diamante-nails.webp" alt="Página de Diamante Nails aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__name">Diamante Nails</span>
+            <span class="pcard__niche">Beleza</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- item 3: saída para quem já se convenceu olhando os projetos. Botão
+         SECUNDÁRIO de propósito: a página já tem primário no header, na hero,
+         nos modais, no card de atendimento e no fecho. Mais um preenchido
+         aqui achataria a hierarquia e enfraqueceria o CTA final. -->
+    <div class="container">
+      <div class="portfolio__cta reveal">
+        <p>Quer algo assim para o seu negócio?</p>
+        <a class="btn btn--ghost" data-wa="portfolio_cta">Quero um orçamento</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3.4 OS 4 PILARES
+       ======================================================================== -->
+  <section class="section section--dark pillars" aria-labelledby="pilares-h">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="eyebrow">O que você recebe</p>
+        <h2 id="pilares-h">Sem esses quatro pilares, o site vira cartão de visitas caro.</h2>
+      </div>
+
+      <div class="pillars__grid" data-stagger>
+        <article class="pillar surface-dark card-lift card-lift--dark reveal">
+          <svg class="icon icon--lg pillar__icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-responsivo"/></svg>
+          <h3>Responsividade real</h3>
+          <p>Testado no celular antes de existir no desktop. É de lá que quase todo cliente chega.</p>
+        </article>
+
+        <article class="pillar surface-dark card-lift card-lift--dark reveal">
+          <svg class="icon icon--lg pillar__icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-design"/></svg>
+          <h3>Design estratégico</h3>
+          <p>Cada bloco existe para responder uma objeção. Nada é decoração.</p>
+        </article>
+
+        <article class="pillar surface-dark card-lift card-lift--dark reveal">
+          <svg class="icon icon--lg pillar__icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-velocidade"/></svg>
+          <h3>Carregamento rápido</h3>
+          <p>Quem espera a página abrir desiste e volta pro Instagram. A sua abre antes disso.</p>
+        </article>
+
+        <article class="pillar surface-dark card-lift card-lift--dark reveal">
+          <svg class="icon icon--lg pillar__icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-copy"/></svg>
+          <h3>Copy persuasiva</h3>
+          <p>Textos humanizados e que conduzem o cliente até a compra.</p>
+        </article>
+      </div>
+    </div>
+    <div class="noise" aria-hidden="true"></div>
+  </section>
+
+  <!-- ========================================================================
+       3.5 SERVIÇOS (abrem modal)
+       ======================================================================== -->
+  <section class="section services" id="servicos" aria-labelledby="servicos-h">
+    <div class="container">
+      <div class="divider reveal">
+        <h2 id="servicos-h">Como eu posso te ajudar</h2>
+      </div>
+      <p class="section__intro reveal">Escolha por onde começar. A conversa é comigo desde o primeiro “oi”.</p>
+
+      <div class="services__grid" data-stagger>
+        <button class="service paper card card--cyan card-lift service--invert reveal" type="button" data-service="landing">
+          <span class="service__label">Serviço 01</span>
+          <span class="service__thumb"><img src="assets/img/servicos/landing.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span>
+          <h3>Landing page de conversão</h3>
+          <p>Uma página, um objetivo: fazer a pessoa te chamar.</p>
+          <span class="service__more">Ver detalhes <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-seta"/></svg></span>
+        </button>
+
+        <button class="service paper card card-lift reveal" type="button" data-service="site">
+          <span class="service__label">Serviço 02</span>
+          <span class="service__thumb"><img src="assets/img/servicos/siteinstitucional.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span>
+          <h3>Site institucional</h3>
+          <p>Sua empresa inteira explicada em poucas telas.</p>
+          <span class="service__more">Ver detalhes <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-seta"/></svg></span>
+        </button>
+
+        <button class="service paper card card-lift reveal" type="button" data-service="trafego">
+          <span class="service__label">Serviço 03</span>
+          <span class="service__thumb"><img src="assets/img/servicos/trafegopago.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span>
+          <h3>Tráfego pago (Meta Ads)</h3>
+          <p>Anúncio rodando para quem está perto e pode comprar.</p>
+          <span class="service__more">Ver detalhes <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-seta"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3.6 PROCESSO
+       ======================================================================== -->
+  <section class="section process" id="processo" aria-labelledby="processo-h">
+    <div class="gridbg" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="eyebrow">Meu processo</p>
+        <h2 id="processo-h">Do briefing ao site no ar, sem complicação.</h2>
+      </div>
+
+      <div class="steps" id="steps">
+        <div class="steps__rail" aria-hidden="true"><div class="steps__fill" id="steps-fill"></div></div>
+
+        <article class="step reveal">
+          <span class="step__dot" aria-hidden="true"></span>
+          <button class="step__head" type="button" aria-expanded="true" aria-controls="step-p1">
+            <span>
+              <span class="step__num">Passo 01</span>
+              <span class="step__title">Briefing estratégico</span>
+            </span>
+            <svg class="icon step__chev" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+          </button>
+          <div class="step__panel" id="step-p1"><p>Entendo seu público, sua oferta e o que hoje trava o agendamento.</p></div>
+        </article>
+
+        <article class="step reveal">
+          <span class="step__dot" aria-hidden="true"></span>
+          <button class="step__head" type="button" aria-expanded="false" aria-controls="step-p2">
+            <span>
+              <span class="step__num">Passo 02</span>
+              <span class="step__title">Copy</span>
+            </span>
+            <svg class="icon step__chev" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+          </button>
+          <div class="step__panel" id="step-p2"><p>Escrevo o texto da página inteira antes de desenhar qualquer coisa.</p></div>
+        </article>
+
+        <article class="step reveal">
+          <span class="step__dot" aria-hidden="true"></span>
+          <button class="step__head" type="button" aria-expanded="false" aria-controls="step-p3">
+            <span>
+              <span class="step__num">Passo 03</span>
+              <span class="step__title">Design sob medida</span>
+            </span>
+            <svg class="icon step__chev" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+          </button>
+          <div class="step__panel" id="step-p3"><p>Layout feito para a sua marca, não template trocado de cor.</p></div>
+        </article>
+
+        <article class="step reveal">
+          <span class="step__dot" aria-hidden="true"></span>
+          <button class="step__head" type="button" aria-expanded="false" aria-controls="step-p4">
+            <span>
+              <span class="step__num">Passo 04</span>
+              <span class="step__title">Build responsivo</span>
+            </span>
+            <svg class="icon step__chev" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+          </button>
+          <div class="step__panel" id="step-p4"><p>Código próprio, rápido, testado em celular real.</p></div>
+        </article>
+
+        <article class="step reveal">
+          <span class="step__dot" aria-hidden="true"></span>
+          <button class="step__head" type="button" aria-expanded="false" aria-controls="step-p5">
+            <span>
+              <span class="step__num">Passo 05</span>
+              <span class="step__title">Publicação e medição</span>
+            </span>
+            <svg class="icon step__chev" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+          </button>
+          <div class="step__panel" id="step-p5"><p>Domínio, hospedagem, pixel, eventos e Analytics configurados.</p></div>
+        </article>
+
+        <article class="step reveal">
+          <span class="step__dot" aria-hidden="true"></span>
+          <button class="step__head" type="button" aria-expanded="false" aria-controls="step-p6">
+            <span>
+              <span class="step__num">Passo 06</span>
+              <span class="step__title">Entrega e treino</span>
+            </span>
+            <svg class="icon step__chev" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+          </button>
+          <div class="step__panel" id="step-p6"><p>Você recebe acessos, senhas e um vídeo mostrando como mexer.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3.7 VELOCIDADE
+       ======================================================================== -->
+  <section class="section speed" aria-labelledby="speed-h">
+    <div class="container">
+      <div class="speed__grid">
+        <div class="speed__copy reveal">
+          <p class="eyebrow" style="margin-bottom:var(--sp-4)">Mais do que página bonita</p>
+          <h2 id="speed-h">Bonita todo mundo faz. A minha também é <span class="mark">rápida</span>.</h2>
+          <p>Se a página demora pra abrir, seu cliente volta pro Instagram e você paga o anúncio do mesmo jeito. Eu entrego código enxuto, imagem otimizada e nota alta no PageSpeed.</p>
+          <!-- item 2.2: velocidade é meio, não fim. Ninguém procura por uma
+               "página rápida"; procura por um orçamento. -->
+          <a class="btn btn--ghost btn--block" data-wa="performance">Quero um orçamento</a>
+        </div>
+
+        <div class="gauge paper reveal" id="gauge">
+          <div class="gauge__ring">
+            <svg viewBox="0 0 200 200" role="img" aria-label="Nota média de performance no PageSpeed: 98 de 100">
+              <circle class="gauge__track" cx="100" cy="100" r="88"/>
+              <circle class="gauge__bar" id="gauge-bar" cx="100" cy="100" r="88"/>
+            </svg>
+            <span class="gauge__value" data-count="98" aria-hidden="true">0</span>
+          </div>
+          <span class="gauge__label">Performance no PageSpeed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3.8 NÚMEROS
+       ======================================================================== -->
+  <section class="section numbers" aria-labelledby="numeros-h">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="eyebrow">Resultado é o que importa</p>
+        <h2 id="numeros-h">Números que já saíram do papel.</h2>
+      </div>
+
+      <div class="numbers__grid" data-stagger>
+        <article class="reveal">
+          <span class="stat__value grad" data-count="15" data-prefix="+">+0</span>
+          <span class="stat__label">projetos entregues do briefing ao ar</span>
+        </article>
+        <article class="reveal">
+          <span class="stat__value grad" data-count="5000" data-prefix="R$" data-sep="true">R$0</span>
+          <span class="stat__label">em contratos fechados por clientes depois da página no ar</span>
+        </article>
+        <article class="reveal">
+          <span class="stat__value grad" data-count="100" data-suffix="%">0%</span>
+          <span class="stat__label">das páginas com nota A no PageSpeed</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3.9 BENEFÍCIOS — bloco invertido
+       ======================================================================== -->
+  <section class="section section--dark benefits" id="benefits" aria-labelledby="benef-h">
+    <div class="container">
+      <p class="eyebrow reveal" style="margin-bottom:var(--sp-6)">O que muda no seu mês</p>
+      <h2 id="benef-h" data-stagger>
+        <span class="benefits__line reveal">+ Clientes</span>
+        <span class="benefits__line reveal">+ Credibilidade</span>
+        <span class="benefits__line reveal">+ Conversões</span>
+      </h2>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3.10 SOBRE
+       ======================================================================== -->
+  <section class="section about" id="sobre" aria-labelledby="sobre-h">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="eyebrow">Quem vai cuidar disso</p>
+        <h2 id="sobre-h">Muito prazer, sou o <span class="mark">Dreger</span>.</h2>
+      </div>
+
+      <div class="about__grid">
+        <figure class="about__figure reveal">
+          <img class="about__portrait"
+               src="assets/img/perfil/dreger-retrato.webp"
+               alt="Retrato de Danilo Dreger"
+               width="1200" height="1600" loading="lazy" decoding="async">
+        </figure>
+
+        <div class="about__text reveal">
+          <p class="lead">Me chamo Danilo, tenho 22 anos e sou do interior de São Paulo.</p>
+          <p>Trabalho com tecnologia há mais de cinco anos e sou formado em Gestão de Tecnologia da Informação. Depois de alguns anos na área, percebi que queria construir algo meu — e foi assim que entrei no marketing digital e descobri a criação de sites.</p>
+          <p>Com o tempo, entendi que um site não precisa apenas ser bonito. Ele precisa transmitir confiança, posicionar uma marca e ajudar um negócio a crescer.</p>
+          <p>É isso que busco em cada projeto: unir design, estratégia e propósito para criar uma presença digital à altura do negócio.</p>
+          <p>Ainda estou construindo meu caminho. E talvez seja justamente por isso que eu leve cada projeto tão a sério.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3.11 ATENDIMENTO PERSONALIZADO
+       ======================================================================== -->
+  <section class="section care" aria-labelledby="care-h">
+    <div class="container">
+      <div class="care__card paper card card--cyan card-lift reveal">
+        <span class="care__ribbon" aria-hidden="true"></span>
+
+        <span class="care__ico" aria-hidden="true">
+          <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-agenda"/></svg>
+        </span>
+
+        <h2 id="care-h">Você fala comigo, não com um robô.</h2>
+        <p>Do primeiro “oi” no WhatsApp até depois da página no ar, quem responde sou eu. Ajuste, dúvida, ideia nova — é só chamar.</p>
+
+        <div class="care__actions">
+          <!-- item 2.1: o botão é o VISITANTE falando. O título do card
+               ("Você fala comigo") é o Dreger, e continua como está. -->
+          <a class="btn btn--primary btn--block" data-wa="atendimento">
+            Quero falar com você
+            <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-seta"/></svg>
+          </a>
+
+          <ul class="care__pills">
+            <li class="pill">Resposta no mesmo dia</li>
+            <li class="pill">Sem intermediário</li>
+            <li class="pill">Suporte após a entrega</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="noise" aria-hidden="true"></div>
+  </section>
+
+  <!-- ========================================================================
+       3.12 FAQ
+       ======================================================================== -->
+  <section class="section faq" id="faq" aria-labelledby="faq-h">
+    <div class="container">
+      <div class="faq__wrap">
+        <div class="faq__head reveal">
+          <div class="divider">
+            <h2 id="faq-h">Perguntas frequentes</h2>
+          </div>
+          <p class="section__intro">A sua dúvida pode estar aqui.</p>
+        </div>
+
+        <div class="faq__list" id="faq-list" data-stagger>
+          <div class="faq__item reveal">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-p1">
+              <span class="faq__num">01/</span>
+              <span class="faq__q">Quanto tempo leva?</span>
+              <svg class="icon faq__plus" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+            </button>
+            <div class="faq__panel" id="faq-p1"><div><p>Landing page: de 3 a 7 dias, dependendo do projeto. Site institucional: de 7 a 15 dias, dependendo do projeto. Tráfego pago: anúncio no ar em 7 dias. O prazo conta a partir do briefing preenchido.</p></div></div>
+          </div>
+
+          <div class="faq__item reveal">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-p2">
+              <span class="faq__num">02/</span>
+              <span class="faq__q">Posso pedir alterações?</span>
+              <svg class="icon faq__plus" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+            </button>
+            <div class="faq__panel" id="faq-p2"><div><p>Sim. Duas rodadas de ajuste estão inclusas no prazo do projeto.</p></div></div>
+          </div>
+
+          <div class="faq__item reveal">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-p3">
+              <span class="faq__num">03/</span>
+              <span class="faq__q">Domínio e hospedagem estão inclusos?</span>
+              <svg class="icon faq__plus" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+            </button>
+            <div class="faq__panel" id="faq-p3"><div><p>Não, e é de propósito: eles ficam no seu nome e no seu CPF. Eu indico onde contratar e configuro tudo.</p></div></div>
+          </div>
+
+          <div class="faq__item reveal">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-p4">
+              <span class="faq__num">04/</span>
+              <span class="faq__q">Você também cuida do anúncio?</span>
+              <svg class="icon faq__plus" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+            </button>
+            <div class="faq__panel" id="faq-p4"><div><p>Cuido. Posso fazer só a página, só o tráfego, ou os dois juntos. A verba do anúncio varia conforme o cliente e o objetivo, é paga direto à Meta, e a gente define o valor junto antes de começar.</p></div></div>
+          </div>
+
+          <div class="faq__item reveal">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-p5">
+              <span class="faq__num">05/</span>
+              <span class="faq__q">E depois que o site entra no ar?</span>
+              <svg class="icon faq__plus" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+            </button>
+            <div class="faq__panel" id="faq-p5"><div><p>Você recebe 30 dias de suporte junto com a entrega. Depois disso eu cuido da manutenção por mês, se você quiser: atualização de texto e foto, monitoramento de velocidade, backup e certificado em dia. É opcional e sem fidelidade.</p></div></div>
+          </div>
+
+          <div class="faq__item reveal">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-p6">
+              <span class="faq__num">06/</span>
+              <span class="faq__q">Preciso mandar os textos e as fotos?</span>
+              <svg class="icon faq__plus" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+            </button>
+            <div class="faq__panel" id="faq-p6"><div><p>Os textos são por minha conta: eu escrevo a página inteira a partir do briefing. Fotos suas do trabalho ajudam muito, mas se não tiver, eu resolvo com banco de imagem.</p></div></div>
+          </div>
+
+          <div class="faq__item reveal">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-p7">
+              <span class="faq__num">07/</span>
+              <span class="faq__q">Como funciona o pagamento?</span>
+              <svg class="icon faq__plus" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+            </button>
+            <div class="faq__panel" id="faq-p7"><div><p>Metade para começar e metade na entrega, por Pix ou cartão. Sem fidelidade e sem mensalidade obrigatória.</p></div></div>
+          </div>
+
+          <div class="faq__item reveal">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-p8">
+              <span class="faq__num">08/</span>
+              <span class="faq__q">Quanto custa?</span>
+              <svg class="icon faq__plus" aria-hidden="true"><use href="assets/svg/icons.svg#i-mais"/></svg>
+            </button>
+            <div class="faq__panel" id="faq-p8"><div><p>Depende do escopo. Me chama no WhatsApp com duas linhas sobre o seu negócio que eu te passo um orçamento no mesmo dia.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3.13 CTA FINAL
+       ======================================================================== -->
+  <section class="section section--dark cta" aria-labelledby="cta-h">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow" style="margin-bottom:var(--sp-5)">Bora começar</p>
+        <h2 id="cta-h">Sua próxima página pode estar no ar em uma semana.</h2>
+        <a class="btn btn--primary btn--lg btn--block" data-wa="cta_final">
+          Quero meu orçamento
+          <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-seta"/></svg>
+        </a>
+        <span class="cta__note">Resposta no mesmo dia, direto comigo.</span>
+      </div>
+    </div>
+  </section>
+  <!-- ========================================================================
+       NOTA DE RODAPÉ (DESIGN.md §12.7)
+       ======================================================================== -->
+  <section class="notebar" aria-label="Garantia sobre domínio e hospedagem">
+    <div class="container">
+      <div class="note paper reveal">
+        <p><b>O domínio e a hospedagem ficam no seu nome.</b> Eu configuro tudo, mas o acesso é seu desde o primeiro dia — se um dia a gente não trabalhar mais junto, o site continua sendo seu.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==========================================================================
+     3.14 FOOTER
+     ========================================================================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="footer__logo" href="#topo" aria-label="dregermkt — início">
+          <svg viewBox="0 0 260 48" width="260" height="48" role="img" aria-label="dregermkt" focusable="false">
+            <g fill="currentColor">
+              <path d="M8 8h14c11 0 18 7.2 18 16s-7 16-18 16H8z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+              <circle cx="22" cy="24" r="3.6"/>
+              <text x="56" y="32" font-family="DM Sans, system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.02em">dreger</text>
+              <text x="146" y="32" font-family="DM Mono, ui-monospace, monospace" font-size="24" font-weight="500" letter-spacing="0.02em" opacity="0.55">mkt</text>
+            </g>
+          </svg>
+        </a>
+        <p class="footer__pitch">Site e landing page para quem vive de atender cliente.</p>
+      </div>
+
+      <nav aria-labelledby="f-nav">
+        <h3 id="f-nav">Navegar</h3>
+        <ul class="footer__list">
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#processo">Processo</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h3 id="f-contato">Falar comigo</h3>
+        <ul class="footer__list" aria-labelledby="f-contato">
+          <li>
+            <a data-wa="rodape">
+              <svg class="icon icon--fill" aria-hidden="true"><use href="assets/svg/icons.svg#i-whatsapp"/></svg>
+              WhatsApp
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/dregermkt" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-instagram"/></svg>
+              @dregermkt
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 id="f-local">Atendimento</h3>
+        <p class="mono mono-dim" aria-labelledby="f-local">Brasil inteiro, 100% online<br>Resposta no mesmo dia</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>&copy; <span id="year">2026</span> Danilo Dreger · @dregermkt</span>
+      <span class="mono"><a href="politica-de-privacidade.html">Política de Privacidade</a> · Feito à mão, sem template.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Botão flutuante de WhatsApp (DESIGN.md §6) -->
+<a class="fab" id="fab" data-wa="float_whatsapp" aria-label="Falar comigo no WhatsApp">
+  <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-whatsapp"/></svg>
+</a>
+
+<!-- ==========================================================================
+     MODAL único, reaproveitado por serviços e portfólio (3.5 / 3.3)
+     ========================================================================== -->
+<div class="modal" id="modal" data-open="false" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__card paper" role="document">
+    <!-- item 4: banner único, fixo no topo do painel (só nos serviços) -->
+    <div class="modal__banner" id="modal-banner"></div>
+
+    <!-- cabeçalho fixo -->
+    <header class="modal__head">
+      <button class="modal__close" type="button" data-close aria-label="Fechar">
+        <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-fechar"/></svg>
+      </button>
+      <p class="eyebrow modal__eyebrow" id="modal-eyebrow"></p>
+      <h2 class="modal__title" id="modal-title"></h2>
+    </header>
+
+    <!-- corpo: é aqui que o scroll acontece -->
+    <div class="modal__body" data-lenis-prevent>
+      <p class="modal__lead" id="modal-lead"></p>
+      <div class="modal__gallery" id="modal-gallery"></div>
+      <ul class="modal__list" id="modal-list"></ul>
+      <div class="modal__meta" id="modal-meta"></div>
+    </div>
+
+    <!-- CTA fixo -->
+    <footer class="modal__foot">
+      <a class="btn btn--primary btn--block" id="modal-cta" href="#" target="_blank" rel="noopener">
+        Falar sobre isso no WhatsApp
+        <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-seta"/></svg>
+      </a>
+    </footer>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     AVISO DE COOKIES (LGPD) — o pixel grava cookie, então precisa ser dito.
+     O "Saiba mais" aponta para politica-de-privacidade.html, que é onde a
+     finalidade da coleta e os direitos do titular estão por extenso.
+     Começa com [hidden]; o JS mostra 1,5s depois do load.
+     ========================================================================== -->
+<div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies" hidden>
+  <p class="cookie__text">Este site usa cookies para medir o desempenho dos anúncios e entender como as páginas são usadas. Ao continuar navegando, você concorda com isso. <a href="politica-de-privacidade.html">Saiba mais</a>.</p>
+  <button class="btn btn--primary cookie__ok" id="cookie-ok" type="button">Entendi</button>
+</div>
+
+<!-- Google Analytics 4 — o ID mora em js/analytics.js e em mais lugar
+     nenhum. Ver o cabeçalho daquele arquivo para o porquê. -->
+<script src="js/analytics.js" defer></script>
+
+<!-- Bibliotecas (UMD, defer — rodam antes do módulo, na ordem do documento) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

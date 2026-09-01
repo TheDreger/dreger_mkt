@@ -1,0 +1,11 @@
+# robots.txt — dregermkt.com.br
+
+User-agent: *
+Allow: /
+
+# Nada a bloquear: o site é público e tem uma página só de conteúdo.
+# A 404 fica de fora do índice pela meta robots dela, não por aqui — regra em
+# robots.txt IMPEDE a leitura da página, e um crawler que não pode ler também
+# não vê o "noindex". As duas coisas juntas se anulam.
+
+Sitemap: https://www.dregermkt.com.br/sitemap.xml

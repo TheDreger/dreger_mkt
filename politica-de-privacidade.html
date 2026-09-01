@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FCF9EF">
+
+<title>Política de Privacidade — @dregermkt</title>
+<meta name="description" content="Que dados este site coleta, para quê, com quem compartilha e como você pede a exclusão.">
+<link rel="canonical" href="https://www.dregermkt.com.br/politica-de-privacidade">
+
+<!-- Ícones. Ordem importa: o browser fica com o PRIMEIRO formato que entende,
+     então o SVG (nítido em qualquer densidade) vem antes do .ico, que é o
+     fallback para Safari antigo e para o atalho no Windows. -->
+<link rel="icon" href="assets/svg/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Sem Meta Pixel aqui: seria contraditório rastrear justamente na página que
+     explica o rastreamento, e o ID segue morando em um lugar só (index.html). -->
+
+<!-- Fontes servidas pelo próprio domínio (css/fonts.css explica o porquê). -->
+<link rel="preload" href="assets/fonts/dm-sans-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- CSS: ordem obrigatória — fontes → tokens → base → components → sections -->
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sections.css">
+
+<script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header>
+  <nav class="nav paper" id="nav" aria-label="Navegação principal">
+    <a class="nav__logo" href="index.html" aria-label="dregermkt — ir para a página inicial">
+      <span class="nav__word">dreger</span><span class="nav__word-mono">mkt</span>
+    </a>
+
+    <ul class="nav__links">
+      <li><a href="index.html#servicos">Serviços</a></li>
+      <li><a href="index.html#processo">Processo</a></li>
+      <li><a href="index.html#portfolio">Portfólio</a></li>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+
+    <div class="nav__actions">
+      <a class="btn btn--primary nav__cta" data-wa="header">Quero meu orçamento</a>
+
+      <button class="nav__burger" id="burger" type="button"
+              aria-expanded="false" aria-controls="navmenu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="navmenu" id="navmenu" data-open="false" aria-hidden="true">
+    <button class="navmenu__close" id="navmenu-close" type="button" aria-label="Fechar menu">
+      <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-fechar"/></svg>
+    </button>
+    <a class="navmenu__link" href="index.html#servicos">Serviços</a>
+    <a class="navmenu__link" href="index.html#processo">Processo</a>
+    <a class="navmenu__link" href="index.html#portfolio">Portfólio</a>
+    <a class="navmenu__link" href="index.html#sobre">Sobre</a>
+    <a class="navmenu__link" href="index.html#faq">FAQ</a>
+    <div class="navmenu__meta">
+      <a class="btn btn--primary btn--block" data-wa="header">Quero meu orçamento</a>
+      <span class="mono mono-dim">Resposta no mesmo dia · Fala direto comigo</span>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- Sem .hero aqui de propósito: página de leitura não precisa de uma dobra
+       inteira de abertura. Só o cabeçalho da seção, e o texto começa. -->
+  <section class="section section--topo" aria-labelledby="privacidade-h">
+    <div class="container">
+      <div class="legal">
+
+        <p class="eyebrow">Documento legal</p>
+        <h1 id="privacidade-h">Política de Privacidade</h1>
+
+        <div class="legal__meta">
+          <p class="mono mono-dim">Última atualização: 1 de setembro de 2026</p>
+        </div>
+
+        <h2>Em uma frase</h2>
+        <p>
+          Este site não tem formulário, não pede cadastro e não guarda nada seu num banco de dados meu.
+          O que sai daqui é estatística de navegação, para duas empresas: o Meta (Facebook), que mede o
+          desempenho dos anúncios, e o Google Analytics, que conta quantas pessoas visitam e por onde
+          andam. Nenhum dos dois recebe o seu nome — e você pode recusar os dois.
+        </p>
+
+        <h2>Quem é o responsável</h2>
+        <p>
+          O responsável pelo tratamento dos dados deste site é <strong>Danilo Dreger</strong>, que atua sob
+          a marca <strong>@dregermkt</strong>, no endereço <a href="https://www.dregermkt.com.br/">dregermkt.com.br</a>.
+        </p>
+
+        <h2>Que dados são coletados</h2>
+        <p>Não existe formulário nesta página. Nada é digitado e nada é enviado por você. O que existe é:</p>
+        <ul>
+          <li>
+            <strong>Dados de navegação</strong> — endereço IP, tipo de navegador e aparelho, páginas vistas,
+            data e hora. São os registros que qualquer servidor web gera ao entregar uma página.
+          </li>
+          <li>
+            <strong>Cookie de medição de anúncios</strong> — o Meta Pixel grava um cookie chamado
+            <code>_fbp</code> no seu navegador. Ele guarda um identificador aleatório, não o seu nome.
+          </li>
+          <li>
+            <strong>Cookies de audiência</strong> — o Google Analytics grava <code>_ga</code> e
+            <code>_ga_&lt;id&gt;</code>, também com identificador aleatório. Servem para distinguir uma
+            visita nova de um retorno, e para saber quantas pessoas diferentes passaram por aqui.
+          </li>
+          <li>
+            <strong>Eventos de uso</strong> — o pixel registra que a página foi aberta, que um card de
+            serviço ou de projeto foi aberto, e que um botão de WhatsApp foi clicado. Registra a <em>ação</em>
+            e de qual botão ela veio, nunca o conteúdo da conversa.
+          </li>
+          <li>
+            <strong>Uma preferência local</strong> — quando você fecha o aviso de cookies, essa escolha fica
+            gravada no seu próprio navegador (<code>localStorage</code>), só para o aviso não reaparecer.
+            Esse dado não sai do seu aparelho e não chega até mim.
+          </li>
+        </ul>
+
+        <h2>Para que os dados são usados</h2>
+        <p>
+          Para duas coisas, e nenhuma além delas: medir o desempenho de anúncios (quantas pessoas chegaram,
+          de qual campanha, quantas clicaram para conversar) e entender como o site é usado (quais seções são
+          lidas, em que aparelho). Não há criação de perfil para decisões automatizadas, não há venda de dados
+          e não há envio de e-mail marketing — até porque não coleto e-mail.
+        </p>
+        <p>
+          No Google Analytics, os sinais de publicidade e a personalização de anúncios estão
+          <strong>desligados</strong>. Ou seja: ele conta audiência, não alimenta remarketing do Google.
+        </p>
+
+        <h2>Base legal</h2>
+        <p>
+          O tratamento para medição de anúncios se apoia no <strong>consentimento</strong> (art. 7º, I da LGPD),
+          manifestado quando você segue navegando após o aviso de cookies. Os registros de acesso do servidor
+          se apoiam no cumprimento de obrigação legal e no legítimo interesse em manter o site seguro e no ar.
+        </p>
+
+        <h2>Com quem os dados são compartilhados</h2>
+        <ul>
+          <li>
+            <strong>Meta Platforms</strong> — recebe os eventos do pixel. O tratamento por parte deles é regido
+            pela política de dados do próprio Meta.
+          </li>
+          <li>
+            <strong>Google</strong> — recebe os eventos do Google Analytics 4, usados só para contagem de
+            audiência. O tratamento por parte deles é regido pela política de privacidade do Google.
+          </li>
+          <li>
+            <strong>Vercel</strong> — hospeda o site e processa os registros de acesso para entregar as páginas.
+          </li>
+          <li>
+            <strong>jsDelivr</strong> — rede que entrega duas bibliotecas de animação usadas na página. Como
+            qualquer arquivo carregado de outro domínio, essa requisição expõe o seu IP a esse serviço.
+          </li>
+        </ul>
+        <p>
+          Esses serviços ficam fora do Brasil, então há <strong>transferência internacional de dados</strong>.
+          Não compartilho dados com mais ninguém, e não vendo dados a ninguém.
+        </p>
+        <p>
+          As fontes tipográficas deste site são servidas pelo próprio domínio, e não por um serviço de terceiro.
+          É um pedido a menos expondo o seu IP a outra empresa.
+        </p>
+
+        <h2>Cookies</h2>
+        <p>
+          São dois de terceiro: o <code>_fbp</code>, do Meta, com validade aproximada de 90 dias, que relaciona
+          a sua visita a um anúncio; e o <code>_ga</code>, do Google Analytics, com validade aproximada de 2 anos,
+          que distingue uma visita nova de um retorno.
+        </p>
+
+        <h3>Como recusar</h3>
+        <p>Você pode recusar de três formas, todas fora do meu alcance e por isso mais confiáveis:</p>
+        <ul>
+          <li>Bloquear cookies de terceiros nas configurações do seu navegador.</li>
+          <li>Usar um bloqueador de anúncios — o site continua funcionando inteiro sem o pixel e sem o Analytics.</li>
+          <li>Instalar o complemento oficial do Google para desativar o Google Analytics no seu navegador.</li>
+          <li>Ajustar as preferências de anúncios na sua própria conta do Facebook ou Instagram.</li>
+        </ul>
+
+        <h2>Quando você clica no WhatsApp</h2>
+        <p>
+          Os botões desta página abrem uma conversa no WhatsApp com uma mensagem já escrita. A partir do momento
+          em que você envia, a conversa acontece no WhatsApp e passa a ser regida pelos termos e pela política de
+          privacidade dele. Eu guardo essa conversa como qualquer pessoa guarda uma conversa de trabalho: no meu
+          aparelho, pelo tempo necessário para atender e prestar o serviço.
+        </p>
+
+        <h2>Por quanto tempo os dados ficam</h2>
+        <p>
+          O cookie <code>_fbp</code> expira em cerca de 90 dias e o <code>_ga</code> em cerca de 2 anos. Os
+          relatórios do Analytics guardam dados de evento por 14 meses. Os registros de acesso do servidor seguem o prazo
+          da hospedagem, normalmente alguns meses. Conversas de WhatsApp de clientes ficam pelo tempo da relação
+          comercial. Nada além disso é armazenado.
+        </p>
+
+        <h2>Segurança</h2>
+        <p>
+          O site é servido apenas por HTTPS. Como não há formulário, banco de dados nem área logada, não existe
+          aqui um repositório de dados pessoais a ser invadido.
+        </p>
+
+        <h2>Seus direitos</h2>
+        <p>A LGPD (art. 18) garante a você, a qualquer momento e sem custo:</p>
+        <ul>
+          <li>Confirmar se existe tratamento de dados seus e acessar esses dados.</li>
+          <li>Corrigir dados incompletos, inexatos ou desatualizados.</li>
+          <li>Pedir anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos.</li>
+          <li>Pedir a portabilidade dos dados.</li>
+          <li>Saber com quem os dados foram compartilhados.</li>
+          <li>Revogar o consentimento.</li>
+        </ul>
+
+        <div class="legal__box">
+          <p><strong>Para exercer qualquer um desses direitos</strong>, fale comigo direto:</p>
+          <p>
+            <a data-wa="rodape">WhatsApp</a> — respondo no mesmo dia.
+          </p>
+          <p class="mono mono-dim">
+            Se preferir tratar por escrito em outro canal, peça por ali — respondo com o endereço.
+          </p>
+        </div>
+
+        <h2>Menores de idade</h2>
+        <p>
+          Este site é dirigido a quem contrata serviço para o próprio negócio. Não há coleta consciente de dados
+          de crianças ou adolescentes.
+        </p>
+
+        <h2>Mudanças nesta política</h2>
+        <p>
+          Se o site passar a ter formulário, área logada ou qualquer outra coleta, esta página é atualizada antes,
+          e a data de "última atualização" no topo muda junto.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="rodape">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="footer__logo" href="index.html" aria-label="dregermkt — ir para a página inicial">
+          <svg viewBox="0 0 220 48" role="img" aria-label="dregermkt">
+            <g fill="currentColor">
+              <path d="M8 8h14c11 0 18 7.2 18 16s-7 16-18 16H8z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+              <circle cx="22" cy="24" r="3.6"/>
+              <text x="56" y="32" font-family="DM Sans, system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.02em">dreger</text>
+              <text x="146" y="32" font-family="DM Mono, ui-monospace, monospace" font-size="24" font-weight="500" letter-spacing="0.02em" opacity="0.55">mkt</text>
+            </g>
+          </svg>
+        </a>
+        <p class="footer__pitch">Site e landing page para quem vive de atender cliente.</p>
+      </div>
+
+      <nav aria-labelledby="f-nav">
+        <h2 id="f-nav">Navegar</h2>
+        <ul class="footer__list">
+          <li><a href="index.html#servicos">Serviços</a></li>
+          <li><a href="index.html#processo">Processo</a></li>
+          <li><a href="index.html#portfolio">Portfólio</a></li>
+          <li><a href="index.html#sobre">Sobre</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 id="f-contato">Falar comigo</h2>
+        <ul class="footer__list" aria-labelledby="f-contato">
+          <li>
+            <a data-wa="rodape">
+              <svg class="icon icon--fill" aria-hidden="true"><use href="assets/svg/icons.svg#i-whatsapp"/></svg>
+              WhatsApp
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/dregermkt" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-instagram"/></svg>
+              @dregermkt
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 id="f-local">Atendimento</h2>
+        <p class="mono mono-dim" aria-labelledby="f-local">Brasil inteiro, 100% online<br>Resposta no mesmo dia</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>&copy; <span id="year">2026</span> Danilo Dreger · @dregermkt</span>
+      <span class="mono"><a href="politica-de-privacidade.html">Política de Privacidade</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" data-wa="float_whatsapp" aria-label="Falar comigo no WhatsApp">
+  <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-whatsapp"/></svg>
+</a>
+
+<!-- Google Analytics 4 — o ID mora em js/analytics.js e em mais lugar
+     nenhum. Ver o cabeçalho daquele arquivo para o porquê. -->
+<script src="js/analytics.js" defer></script>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

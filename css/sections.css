@@ -1,0 +1,557 @@
+/* ==========================================================================
+   sections.css — layout de cada seção da landing
+   Mobile-first: base 360–430px · @640px · @1024px
+   ========================================================================== */
+
+/* ==========================================================================
+   HERO (3.2) — tipografia pura: só tipo, espaço e contraste.
+   Sem WebGL, sem orbe, sem glow (DESIGN.md §2.5).
+   ========================================================================== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  /* respiro maior no topo: a navbar não tem mais fundo escuro atrás */
+  padding-top: calc(var(--nav-h) + var(--sp-10));
+  padding-bottom: var(--sp-9);
+  background: var(--paper-100);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.hero__eyebrow { margin-bottom: var(--sp-5); }
+
+.hero h1 {
+  font-size: var(--fs-h1);
+  margin-bottom: var(--sp-6);
+  max-width: 18ch;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.hero__lead {
+  font-size: var(--fs-lg);
+  color: var(--graphite);
+  margin-bottom: var(--sp-6);
+  max-width: 46ch;
+}
+
+.hero__ctas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-7);
+}
+
+/* faixa de atributos em pill outline (DESIGN.md §12.3) */
+.hero__proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+@media (min-width: 640px) {
+  .hero__ctas { flex-direction: row; flex-wrap: wrap; }
+}
+
+@media (min-width: 1024px) {
+  .hero { align-items: center; }
+  .hero__inner { max-width: 68rem; }
+}
+
+/* ==========================================================================
+   ORDEM (nova) — resumo do processo logo abaixo da hero (DESIGN.md §12.4)
+   ========================================================================== */
+.orderbar {
+  background: var(--paper-100);
+  padding-block: 0 var(--sp-8);
+}
+
+/* ==========================================================================
+   PORTFÓLIO (3.3)
+   ========================================================================== */
+/* item 2: `overflow: hidden` cortava o salto dos cards do marquee. O corte
+   horizontal continua (clip), o vertical passa a ser visivel. */
+.portfolio { background: var(--paper-200); overflow-x: clip; overflow-y: visible; }
+.portfolio .container { padding-inline: var(--gutter); }
+.portfolio__rows { margin-top: var(--sp-7); }
+
+/* item 3: saída logo abaixo do carrossel, dentro da mesma seção.
+   Botão SECUNDÁRIO (.btn--ghost, o de borda): oferece o caminho a quem os
+   projetos convenceram, sem competir com o CTA final. */
+.portfolio__cta {
+  margin-top: var(--sp-7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  text-align: center;
+}
+
+.portfolio__cta p {
+  color: var(--muted);
+  max-width: 34ch;
+}
+
+/* ==========================================================================
+   PILARES (3.4)
+   ========================================================================== */
+.pillars { position: relative; overflow-x: clip; overflow-y: visible; }
+
+.pillars__grid {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 640px) {
+  .pillars__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .pillars__grid { grid-template-columns: repeat(4, 1fr); gap: var(--sp-5); }
+}
+
+/* ==========================================================================
+   SERVIÇOS (3.5)
+   ========================================================================== */
+.services { background: var(--paper-100); }
+
+.services__grid {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 640px) {
+  .services__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* item 5: sao TRES cards. Com `repeat(4, 1fr)` a quarta coluna ficava vazia
+   e o grid inteiro encostava na esquerda do container. */
+@media (min-width: 1024px) {
+  .services__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: center;
+    gap: var(--sp-5);
+  }
+}
+
+/* cards com a mesma altura e a mesma largura, inclusive o invertido
+   (DESIGN.md §12.6) */
+.services__grid > * { display: flex; min-width: 0; }
+.services__grid > * > * { width: 100%; }
+
+/* ==========================================================================
+   PROCESSO (3.6)
+   ========================================================================== */
+.process {
+  position: relative;
+  background: var(--paper-200);
+  overflow: hidden;
+}
+
+.process .container { position: relative; z-index: 1; }
+
+/* ==========================================================================
+   VELOCIDADE (3.7)
+   ========================================================================== */
+.speed { background: var(--paper-100); }
+
+.speed__grid {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.speed__copy p { color: var(--graphite); margin-bottom: var(--sp-6); }
+.speed__copy h2 { margin-bottom: var(--sp-5); }
+
+@media (min-width: 1024px) {
+  .speed__grid { grid-template-columns: 7fr 5fr; gap: var(--sp-8); align-items: center; }
+}
+
+/* ==========================================================================
+   NÚMEROS (3.8)
+   ========================================================================== */
+.numbers { background: var(--paper-200); }
+
+.numbers__grid {
+  display: grid;
+  gap: var(--sp-7);
+  margin-top: var(--sp-7);
+}
+
+.stat__value {
+  display: block;
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+
+.stat__label {
+  display: block;
+  margin-top: var(--sp-3);
+  color: var(--muted);
+  max-width: 24ch;
+}
+
+@media (min-width: 1024px) {
+  .numbers__grid { grid-template-columns: repeat(3, 1fr); gap: var(--sp-6); }
+
+  /* em 3 colunas o topo de --fs-display (6.5rem) estoura a coluna com
+     "R$5.000"; a escala cai para caber. Ver DESIGN.md §12.4. */
+  .stat__value { font-size: clamp(3rem, 5.6vw, 4.5rem); }
+}
+
+/* ==========================================================================
+   BENEFÍCIOS — único bloco claro da página (3.9)
+   ========================================================================== */
+.benefits { overflow: hidden; }
+
+.benefits__line {
+  display: block;
+  /* nowrap + container estreito: a linha mais longa ("+ AGENDAMENTOS")
+     precisa caber em 360px. O min() segura no mobile e não muda o desktop,
+     onde --fs-display já é menor que 9.8vw. */
+  font-size: min(var(--fs-display), 9.8vw);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.05em;
+  color: var(--paper-100);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.benefits__line + .benefits__line { margin-top: var(--sp-2); }
+
+.benefits__note {
+  margin-top: var(--sp-6);
+  color: var(--dim-on-dark);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+/* ==========================================================================
+   SOBRE (3.10)
+   ========================================================================== */
+.about { background: var(--paper-100); position: relative; overflow-x: clip; overflow-y: visible; }
+
+/* item 7: cabeçalho centralizado junto com o retrato; o corpo do texto
+   continua alinhado à esquerda. */
+.about .section__head {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
+/* item 7: a seção deixou de ser duas colunas. Coluna única centralizada,
+   com o retrato em cima do texto no desktop e no mobile. */
+.about__grid {
+  display: grid;
+  gap: var(--sp-6);
+  justify-items: center;
+  max-width: 62ch;
+  margin-inline: auto;
+}
+
+.about__figure { position: relative; display: flex; justify-content: center; }
+
+/* Retrato circular. Continua colorido: é o rosto da marca e precisa parecer
+   pessoa real (DESIGN.md §8). Sem grayscale. */
+.about__portrait {
+  width: clamp(140px, 34vw, 200px);
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  background: var(--paper-300);
+  border: 3px solid var(--paper-300);
+  box-shadow: 0 0 0 1px var(--line-dark);
+}
+
+.about__text { max-width: 62ch; width: 100%; text-align: left; }
+.about__text p { color: var(--graphite); }
+.about__text p + p { margin-top: var(--sp-4); }
+.about__text h2 { margin-bottom: var(--sp-5); }
+
+.about__text .lead {
+  font-size: var(--fs-lg);
+  color: var(--ink-900);
+}
+
+/* fecho da história em destaque */
+.about__kicker {
+  margin-top: var(--sp-6);
+  padding-left: var(--sp-5);
+  border-left: 2px solid var(--ink-900);
+  font-size: var(--fs-lg);
+  color: var(--ink-900);
+}
+
+@media (min-width: 1024px) {
+  .about__grid { gap: var(--sp-7); }
+}
+
+/* ==========================================================================
+   ATENDIMENTO (3.11)
+   ========================================================================== */
+.care { position: relative; background: var(--paper-200); overflow-x: clip; overflow-y: visible; }
+
+/* item 11: 880px e centralizado - largura cheia deixava o conteúdo disperso */
+.care__card {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;   /* a faixa ciano do topo segue o raio do card */
+  padding: calc(var(--sp-6) + 4px) var(--sp-6) var(--sp-6);
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-4);
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.care__card .icon { color: var(--ink-900); }
+.care__card p { color: var(--graphite); }
+
+@media (min-width: 1024px) {
+  .care__card { padding: var(--sp-8); }
+  .care__card h2 { max-width: 18ch; }
+}
+
+/* ==========================================================================
+   FAQ (3.12)
+   ========================================================================== */
+.faq { background: var(--paper-100); }
+
+@media (min-width: 1024px) {
+  .faq__wrap { display: grid; grid-template-columns: 4fr 8fr; gap: var(--sp-8); align-items: start; }
+  .faq__head { position: sticky; top: calc(var(--nav-h) + var(--sp-6)); }
+  .faq__head .section__intro { margin-bottom: 0; }
+}
+
+/* ==========================================================================
+   CTA FINAL (3.13)
+   ========================================================================== */
+.cta {
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+}
+
+.cta .container { position: relative; z-index: 1; }
+
+.cta h2 {
+  font-size: var(--fs-h1);
+  max-width: 16ch;
+  margin-bottom: var(--sp-6);
+}
+
+.cta__note {
+  display: block;
+  margin-top: var(--sp-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--dim-on-dark);
+}
+
+/* ==========================================================================
+   NOTA DE RODAPÉ (DESIGN.md §12.7)
+   ========================================================================== */
+/* A nota mora na faixa creme depois do bloco preto, com o mesmo respiro
+   vertical das outras seções. Antes tinha padding-top zero e encostava na
+   fronteira do bloco preto, parecendo deslocada. */
+.notebar {
+  background: var(--paper-100);
+  padding-block: var(--sec-pad) var(--sp-9);
+}
+
+/* ==========================================================================
+   FOOTER (3.14)
+   ========================================================================== */
+.footer {
+  background: var(--paper-100);
+  border-top: 1px solid var(--line-dark);
+  padding-block: var(--sp-8) var(--sp-7);
+}
+
+.footer__grid { display: grid; gap: var(--sp-7); }
+
+.footer__logo { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-900); }
+.footer__logo svg { height: 30px; width: auto; display: block; }
+
+.footer__pitch {
+  margin-top: var(--sp-4);
+  color: var(--muted);
+  max-width: 34ch;
+}
+
+.footer h3 {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: var(--sp-4);
+}
+
+.footer__list { display: grid; gap: var(--sp-3); }
+
+.footer__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 44px;
+  min-width: 44px;   /* "FAQ" é curto: a área de toque não pode encolher */
+  color: var(--graphite);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.footer__list a:hover { color: var(--ink-900); text-decoration: underline; text-underline-offset: 4px; }
+.footer__list .icon { width: 18px; height: 18px; color: currentColor; }
+.footer__list .icon--fill { stroke: none; fill: currentColor; }
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-5);
+  justify-content: space-between;
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line-dark);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .footer__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .footer__grid { grid-template-columns: 5fr 2fr 3fr 2fr; gap: var(--sp-6); }
+}
+
+/* ==========================================================================
+   PÁGINA DE ERRO (404.html)
+
+   Reaproveita a .hero inteira — mesma altura, mesma ancoragem embaixo, mesmo
+   ritmo de tipo. O que muda é só o que existe a mais aqui: o número grande e a
+   fileira de atalhos. Assim a página de erro não é "outra página": é a hero do
+   site com outro conteúdo, e herda de graça o intro do GSAP, o recolhimento da
+   faixa de cookies e o FAB.
+   ========================================================================== */
+
+/* O número é mono, como toda numeração do site (passos, FAQ). Em --muted-dim
+   ele fica presente sem competir com o h1, que é quem carrega a informação:
+   "404" sozinho não diz nada a quem não é da área. */
+.erro__code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-display);
+  font-weight: 500;
+  line-height: .9;
+  letter-spacing: -.02em;
+  color: var(--muted-dim);
+  margin-bottom: var(--sp-4);
+}
+
+/* Atalhos: as mesmas seções do menu, em pill. Numa página sem saída, a saída
+   tem que estar à mão — e em pill elas não competem com os dois CTAs acima.
+   A fileira em si é a .hero__proof da home, reaproveitada: mesma disposição,
+   mesmo gap, e o stagger de entrada do initHeroIntro já pega os <li>.
+   O que sobra aqui é só o que muda por a pill ser <a> e não <li>. */
+.erro__links a.pill {
+  min-height: 44px;   /* alvo de toque (DESIGN.md §9) */
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+
+.erro__links a.pill:hover {
+  border-color: var(--ink-900);
+  color: var(--ink-900);
+}
+
+/* ==========================================================================
+   PÁGINAS LEGAIS (politica-de-privacidade.html)
+
+   Texto corrido é o oposto do resto do site, que é feito de blocos. Aqui o que
+   manda é a leitura: uma coluna estreita, entrelinha maior e hierarquia clara.
+   Nenhum token novo — só a composição muda.
+   ========================================================================== */
+
+/* Primeira seção da página. A navbar é fixa, e a home só não sofre com isso
+   porque a .hero tem padding-top próprio (--nav-h + --sp-10). Numa .section
+   comum sobra só o --sec-pad, que no celular cai para 5rem — menos que a
+   altura da navbar, e o texto encosta nela. */
+.section--topo { padding-top: calc(var(--nav-h) + var(--sec-pad)); }
+
+.legal {
+  /* ~68 caracteres por linha: acima disso o olho perde a volta da linha, e uma
+     política é justamente o texto que ninguém quer reler. */
+  max-width: 68ch;
+}
+
+.legal__meta {
+  margin-bottom: var(--sp-7);
+  padding-bottom: var(--sp-5);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.legal h2 {
+  font-size: var(--fs-h3);
+  margin-top: var(--sp-8);
+  margin-bottom: var(--sp-4);
+}
+
+/* o primeiro h2 já vem depois do bloco de meta, que tem a linha e o respiro */
+.legal h2:first-of-type { margin-top: 0; }
+
+.legal h3 {
+  font-size: var(--fs-lg);
+  margin-top: var(--sp-6);
+  margin-bottom: var(--sp-3);
+}
+
+.legal p,
+.legal li {
+  color: var(--graphite);
+  line-height: 1.75;   /* mais que o 1.65 do corpo: bloco longo pede mais ar */
+}
+
+.legal p { margin-bottom: var(--sp-4); }
+
+.legal ul {
+  margin: 0 0 var(--sp-4);
+  padding-left: var(--sp-5);
+  list-style: disc;
+}
+
+.legal li { margin-bottom: var(--sp-2); }
+
+.legal a {
+  color: var(--ink-900);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.legal a:hover { text-decoration-thickness: 2px; }
+
+/* Destaque para o que o leitor mais procura numa política: o canal para
+   exercer os direitos. Bloco claro, sem cor nova — o mesmo papel dos cards. */
+.legal__box {
+  margin: var(--sp-6) 0;
+  padding: var(--sp-5);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-md);
+  background: var(--paper-200);
+}
+
+.legal__box p:last-child { margin-bottom: 0; }

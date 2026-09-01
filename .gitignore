@@ -1,0 +1,16 @@
+# Material de origem — NÃO vai para o repositório.
+# _raw sozinho tem 797 MB: acima do limite de 100 MB por arquivo do GitHub e
+# suficiente para deixar todo clone lento para sempre. É matéria-prima, não
+# entrega. Guarde no Drive (ver DRIVE-MAP.md).
+_raw/
+Imagens_corrigidas/
+
+# Dependências e artefatos
+node_modules/
+.vercel/
+*.log
+
+# Lixo de sistema
+.DS_Store
+Thumbs.db
+desktop.ini

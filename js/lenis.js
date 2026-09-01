@@ -1,0 +1,61 @@
+/* ==========================================================================
+   lenis.js — scroll suave sincronizado com o ScrollTrigger (DESIGN.md §7)
+   lerp: 0.09 · wheelMultiplier: 1 · gsap.ticker.lagSmoothing(0)
+   Com prefers-reduced-motion o Lenis nem chega a ser criado.
+   ========================================================================== */
+
+import { prefersReducedMotion } from './main.js';
+
+/** Instância única. Fica null quando o movimento está desligado. */
+export let lenis = null;
+
+export function initLenis() {
+  if (prefersReducedMotion() || typeof window.Lenis === 'undefined') return null;
+
+  lenis = new window.Lenis({
+    lerp: 0.09,
+    wheelMultiplier: 1,
+    smoothWheel: true,
+    // no touch o scroll nativo é melhor (inércia do sistema + menos jank)
+    syncTouch: false
+  });
+
+  // Lenis dirige o ScrollTrigger; o ticker do GSAP dirige o Lenis.
+  lenis.on('scroll', window.ScrollTrigger.update);
+
+  window.gsap.ticker.add((time) => lenis.raf(time * 1000));
+  window.gsap.ticker.lagSmoothing(0);
+
+  return lenis;
+}
+
+/** Trava o scroll (usado pelo modal). Seguro de chamar sem Lenis. */
+export function stopScroll() {
+  if (lenis) lenis.stop();
+  document.body.classList.add('is-locked');
+}
+
+/** Libera o scroll. */
+export function startScroll() {
+  if (lenis) lenis.start();
+  document.body.classList.remove('is-locked');
+}
+
+/**
+ * Rolagem por âncora — usa o Lenis quando existe, senão o scroll nativo.
+ * @param {string} hash  ex.: '#servicos'
+ */
+export function scrollToHash(hash) {
+  const target = document.querySelector(hash);
+  if (!target) return;
+
+  const nav = document.getElementById('nav');
+  const offset = -((nav?.offsetHeight || 64) + 24);
+
+  if (lenis) {
+    lenis.scrollTo(target, { offset, duration: 1.1 });
+  } else {
+    const top = target.getBoundingClientRect().top + window.scrollY + offset;
+    window.scrollTo({ top, behavior: 'auto' });
+  }
+}

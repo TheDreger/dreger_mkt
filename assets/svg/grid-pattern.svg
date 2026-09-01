@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <defs>
+    <pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0v80" fill="none" stroke="rgba(11,11,11,0.10)" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.2" fill="rgba(11,11,11,0.22)"/>
+    </pattern>
+  </defs>
+  <rect width="80" height="80" fill="url(#g)"/>
+</svg>

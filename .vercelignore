@@ -1,0 +1,15 @@
+# A Vercel publica TUDO que está no repositório. Sem este arquivo, os documentos
+# de trabalho ficariam acessíveis em www.dregermkt.com.br/PROMPT.md e afins —
+# briefing, preços, mapa de arquivos e histórico de decisões, tudo público.
+# Eles continuam versionados no git; só não são servidos.
+ALTERACOES*.md
+COPY-BRIEF.md
+DESIGN.md
+DRIVE-MAP.md
+PROMPT.md
+WHATSAPP-CTAS.md
+README.md
+assets/ASSETS.md
+scripts/
+
+# (o .gitignore já mantém _raw/ e Imagens_corrigidas/ fora do repositório)

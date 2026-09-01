@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FCF9EF">
+
+<!-- Página de erro não entra em índice de busca. -->
+<meta name="robots" content="noindex, follow">
+
+<title>Página não encontrada — @dregermkt</title>
+<meta name="description" content="A página que você procurou não existe mais ou mudou de endereço.">
+
+<!-- Ícones. Ordem importa: o browser fica com o PRIMEIRO formato que entende,
+     então o SVG (nítido em qualquer densidade) vem antes do .ico, que é o
+     fallback para Safari antigo e para o atalho no Windows. -->
+<link rel="icon" href="assets/svg/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Sem Meta Pixel aqui de propósito: o ID mora em um lugar só do código
+     (index.html), 404 não é página de conversão, e uma página de erro tem que
+     ser o mais rápida possível — quem caiu aqui já teve um problema. -->
+
+<!-- Fontes servidas pelo próprio domínio (css/fonts.css explica o porquê).
+     O preload é só das DUAS faces que o primeiro paint usa: DM Sans 700 latin
+     para o h1 (que é o elemento de LCP) e DM Sans 400 latin para o corpo. As
+     outras oito entram por unicode-range quando forem precisas. `crossorigin`
+     é obrigatório mesmo sendo mesma origem: fonte é sempre requisição CORS, e
+     sem ele o browser baixa o arquivo duas vezes. -->
+<link rel="preload" href="assets/fonts/dm-sans-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- CSS: ordem obrigatória — fontes → tokens → base → components → sections -->
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sections.css">
+
+<!-- marca a página como "JS ligado" antes da primeira pintura, para os reveals -->
+<script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ==========================================================================
+     NAVBAR — igual à da home. Todo link aponta para index.html, porque as
+     seções não existem aqui: âncora solta (#servicos) nesta página não leva a
+     lugar nenhum, e o initAnchors, corretamente, ignoraria o clique.
+     ========================================================================== -->
+<header>
+  <nav class="nav paper" id="nav" aria-label="Navegação principal">
+    <a class="nav__logo" href="index.html" aria-label="dregermkt — ir para a página inicial">
+      <span class="nav__word">dreger</span><span class="nav__word-mono">mkt</span>
+    </a>
+
+    <ul class="nav__links">
+      <li><a href="index.html#servicos">Serviços</a></li>
+      <li><a href="index.html#processo">Processo</a></li>
+      <li><a href="index.html#portfolio">Portfólio</a></li>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+
+    <div class="nav__actions">
+      <a class="btn btn--primary nav__cta" data-wa="header">Quero meu orçamento</a>
+
+      <button class="nav__burger" id="burger" type="button"
+              aria-expanded="false" aria-controls="navmenu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- menu fullscreen mobile -->
+  <div class="navmenu" id="navmenu" data-open="false" aria-hidden="true">
+    <button class="navmenu__close" id="navmenu-close" type="button" aria-label="Fechar menu">
+      <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-fechar"/></svg>
+    </button>
+    <a class="navmenu__link" href="index.html#servicos">Serviços</a>
+    <a class="navmenu__link" href="index.html#processo">Processo</a>
+    <a class="navmenu__link" href="index.html#portfolio">Portfólio</a>
+    <a class="navmenu__link" href="index.html#sobre">Sobre</a>
+    <a class="navmenu__link" href="index.html#faq">FAQ</a>
+    <div class="navmenu__meta">
+      <a class="btn btn--primary btn--block" data-wa="header">Quero meu orçamento</a>
+      <span class="mono mono-dim">Resposta no mesmo dia · Fala direto comigo</span>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ========================================================================
+       ERRO 404 — é a .hero da home com outro conteúdo: mesma altura, mesma
+       ancoragem embaixo, mesmo ritmo de tipo. Os data-hero são os mesmos e na
+       mesma ordem, então o intro do GSAP (initHeroIntro) anima esta página sem
+       uma linha de JS a mais. Como ele usa gsap.from(), o estado final é o do
+       HTML: sem GSAP, nada fica invisível.
+       ======================================================================== -->
+  <section class="hero" id="topo" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <p class="eyebrow hero__eyebrow" data-hero="1">Página não encontrada</p>
+
+      <p class="erro__code" data-hero="1" aria-hidden="true">404</p>
+
+      <!-- A marcação é de UMA palavra e no meio da frase, como na home. Duas
+           razões: o splitLines trata o <span class="mark"> como um bloco só, que
+           não quebra por dentro (marcar "resto do site" viraria uma palavra
+           gigante e estouraria a coluna no celular); e o que vem DEPOIS da marca
+           vira uma palavra própria — se for pontuação, o ponto abre linha
+           sozinho. Por isso a marca é seguida de palavra, nunca de "." ou "—". -->
+      <h1 data-hero="2" id="hero-title">
+        Essa página não existe, mas o <span class="mark">resto</span> do site continua no lugar.
+      </h1>
+
+      <p class="hero__lead" data-hero="3">
+        Ou o link que trouxe você até aqui está quebrado, ou a página mudou de endereço. Nenhum dos dois é problema seu.
+      </p>
+
+      <div class="hero__ctas" data-hero="4">
+        <a class="btn btn--primary btn--block" href="index.html">
+          Voltar para o início
+          <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-seta"/></svg>
+        </a>
+        <a class="btn btn--ghost btn--block" data-wa="erro_404">Avisar que o link quebrou</a>
+      </div>
+
+      <ul class="hero__proof erro__links" data-hero="5" aria-label="Atalhos para as seções do site">
+        <li><a class="pill" href="index.html#servicos">Serviços</a></li>
+        <li><a class="pill" href="index.html#processo">Processo</a></li>
+        <li><a class="pill" href="index.html#portfolio">Portfólio</a></li>
+        <li><a class="pill" href="index.html#sobre">Sobre</a></li>
+        <li><a class="pill" href="index.html#faq">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="noise" aria-hidden="true"></div>
+  </section>
+
+</main>
+
+<!-- ==========================================================================
+     RODAPÉ — igual ao da home, com os links reapontados para index.html.
+     ========================================================================== -->
+<footer class="footer" id="rodape">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="footer__logo" href="index.html" aria-label="dregermkt — ir para a página inicial">
+          <svg viewBox="0 0 220 48" role="img" aria-label="dregermkt">
+            <g fill="currentColor">
+              <path d="M8 8h14c11 0 18 7.2 18 16s-7 16-18 16H8z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+              <circle cx="22" cy="24" r="3.6"/>
+              <text x="56" y="32" font-family="DM Sans, system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.02em">dreger</text>
+              <text x="146" y="32" font-family="DM Mono, ui-monospace, monospace" font-size="24" font-weight="500" letter-spacing="0.02em" opacity="0.55">mkt</text>
+            </g>
+          </svg>
+        </a>
+        <p class="footer__pitch">Site e landing page para quem vive de atender cliente.</p>
+      </div>
+
+      <nav aria-labelledby="f-nav">
+        <h2 id="f-nav">Navegar</h2>
+        <ul class="footer__list">
+          <li><a href="index.html#servicos">Serviços</a></li>
+          <li><a href="index.html#processo">Processo</a></li>
+          <li><a href="index.html#portfolio">Portfólio</a></li>
+          <li><a href="index.html#sobre">Sobre</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 id="f-contato">Falar comigo</h2>
+        <ul class="footer__list" aria-labelledby="f-contato">
+          <li>
+            <a data-wa="rodape">
+              <svg class="icon icon--fill" aria-hidden="true"><use href="assets/svg/icons.svg#i-whatsapp"/></svg>
+              WhatsApp
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/dregermkt" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-instagram"/></svg>
+              @dregermkt
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 id="f-local">Atendimento</h2>
+        <p class="mono mono-dim" aria-labelledby="f-local">Brasil inteiro, 100% online<br>Resposta no mesmo dia</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>&copy; <span id="year">2026</span> Danilo Dreger · @dregermkt</span>
+      <span class="mono"><a href="politica-de-privacidade.html">Política de Privacidade</a> · Feito à mão, sem template.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Botão flutuante de WhatsApp (DESIGN.md §6) -->
+<a class="fab" id="fab" data-wa="float_whatsapp" aria-label="Falar comigo no WhatsApp">
+  <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-whatsapp"/></svg>
+</a>
+
+<!-- Aviso de cookies (LGPD): o visitante pode cair aqui direto de um anúncio,
+     sem passar pela home, então o aviso precisa existir nesta página também. -->
+<div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies" hidden>
+  <p class="cookie__text">Este site usa cookies para medir o desempenho dos anúncios e entender como as páginas são usadas. Ao continuar navegando, você concorda com isso. <a href="politica-de-privacidade.html">Saiba mais</a>.</p>
+  <button class="btn btn--primary cookie__ok" id="cookie-ok" type="button">Entendi</button>
+</div>
+
+<!-- Google Analytics 4 — o ID mora em js/analytics.js e em mais lugar
+     nenhum. Ver o cabeçalho daquele arquivo para o porquê. -->
+<script src="js/analytics.js" defer></script>
+
+<!-- Bibliotecas (UMD, defer — rodam antes do módulo, na ordem do documento) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
