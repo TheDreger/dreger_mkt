@@ -101,15 +101,22 @@ export function initModals() {
   card = modal.querySelector('.modal__card');
   backdrop = modal.querySelector('.modal__backdrop');
 
-  // abrir
-  document.querySelectorAll('[data-service]').forEach((btn) => {
-    btn.addEventListener('click', () => openModal(serviceContent(btn.dataset.service), btn));
-  });
+  /* Abrir — DELEGADO no document, nunca um listener por card.
 
-  document.querySelectorAll('[data-project]').forEach((btn) => {
-    // as cópias do marquee são aria-hidden: não abrem nada pelo teclado,
-    // mas continuam clicáveis pelo mouse
-    btn.addEventListener('click', () => openModal(projectContent(btn.dataset.project), btn));
+     O marquee duplica os cards com cloneNode(true) para o loop infinito, e
+     cloneNode NÃO copia event listener. Como o initMarquee roda depois daqui,
+     um listener por elemento pegava só os originais: metade dos cards em tela
+     é cópia e não abria nada. No celular, onde quase sempre há uma cópia sob o
+     dedo, isso aparecia como "o modal só abre no segundo toque".
+
+     Com delegação o clone entra sozinho, porque quem ouve é o document e o que
+     identifica o card é o data-attribute — que o cloneNode copia. */
+  document.addEventListener('click', (e) => {
+    const servico = e.target.closest('[data-service]');
+    if (servico) { openModal(serviceContent(servico.dataset.service), servico); return; }
+
+    const projeto = e.target.closest('[data-project]');
+    if (projeto) openModal(projectContent(projeto.dataset.project), projeto);
   });
 
   // fechar
@@ -165,8 +172,13 @@ function projectContent(id) {
   // Sem gravação (07, que não tem par mobile): o poster sozinho.
   const gallery = p.video
     ? `
+      <!-- preload="metadata", não "none": com "none" o WebKit do iOS nem
+           inicializa o elemento e NÃO desenha o poster — e se o autoplay
+           estiver bloqueado (Modo de Baixo Consumo, por exemplo) o visitante
+           via só uma caixa vazia. "metadata" custa alguns KB e garante que o
+           print da página apareça mesmo sem o vídeo rodar. -->
       <span class="ph--tall">
-        <video muted loop playsinline preload="none"
+        <video muted loop playsinline preload="metadata"
                poster="assets/img/portfolio/${p.slug}-mob.webp"
                aria-label="Gravação da página de ${p.name} no celular">
           <source src="assets/video/${p.slug}-mob.webm" type="video/webm">

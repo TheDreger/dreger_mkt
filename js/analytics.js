@@ -38,9 +38,22 @@ gtag('config', GA_ID, {
   allow_ad_personalization_signals: false
 });
 
-// O tag em si vem do googletagmanager. `async` porque a fila do dataLayer já
-// guarda tudo que foi chamado antes de ele chegar.
-const s = document.createElement('script');
-s.async = true;
-s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-document.head.appendChild(s);
+// O gtag.js vem do googletagmanager, e entra DEPOIS do load, na primeira folga
+// do navegador. Mesma razão do pixel: medido, ele custa ~240ms de thread
+// principal, e nenhum número de audiência vale um engasgo na primeira dobra.
+// Também aqui nada se perde — o dataLayer acima já guardou 'js' e 'config',
+// e o gtag.js processa a fila inteira quando chega.
+function carregarTag() {
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(s);
+}
+
+function agendar() {
+  if (window.requestIdleCallback) requestIdleCallback(carregarTag, { timeout: 3000 });
+  else setTimeout(carregarTag, 1200);
+}
+
+if (document.readyState === 'complete') agendar();
+else window.addEventListener('load', agendar, { once: true });

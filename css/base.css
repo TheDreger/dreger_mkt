@@ -17,10 +17,6 @@ html {
 
 body {
   min-height: 100svh;
-  /* Com a faixa de cookies no ar, o último bloco do documento tem que poder
-     rolar acima dela — senão o rodapé nasce embaixo do aviso e nunca sai.
-     `--cookie-h` é posto pelo initCookie (js/main.js); sem faixa vale 0. */
-  padding-bottom: var(--cookie-h, 0px);
   background: var(--paper-100);
   color: var(--graphite);
   font-family: var(--font-display);

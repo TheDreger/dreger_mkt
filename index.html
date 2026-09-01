@@ -12,18 +12,49 @@
 <link rel="preconnect" href="https://connect.facebook.net" crossorigin>
 <link rel="preconnect" href="https://www.facebook.com" crossorigin>
 
-<!-- Meta Pixel Code -->
+<!-- Meta Pixel Code
+
+     O snippet oficial faz duas coisas: cria o stub `fbq`, que ENFILEIRA as
+     chamadas, e injeta o fbevents.js. Aqui as duas foram separadas.
+
+     Motivo, medido com perfil de CPU num celular simulado: o fbevents.js e o
+     config dele custam ~537ms de thread principal — de longe o maior gasto da
+     página, mais que GSAP e ScrollTrigger juntos. Carregando junto do resto,
+     esse tempo cai bem em cima da animação de entrada, e o resultado é a
+     página engasgando na primeira dobra.
+
+     Nada é perdido ao adiar: o stub existe desde a primeira linha e guarda
+     `init` e `PageView` na fila; quando o script chega, ele processa a fila
+     inteira. O evento continua saindo, só que num momento em que ninguém está
+     esperando a tela pintar. -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
+n.queue=[]}(window, document,'script');
 fbq('init', '1969205817041828');
 fbq('track', 'PageView');
+
+(function (src) {
+  var pedido = false;
+  function carregar() {
+    if (pedido) return;
+    pedido = true;
+    var t = document.createElement('script');
+    t.async = true;
+    t.src = src;
+    document.head.appendChild(t);
+  }
+  // depois do load, e na primeira folga do navegador. O teto de 3s garante
+  // que o evento saia mesmo numa aba que nunca fica ociosa.
+  function agendar() {
+    if (window.requestIdleCallback) requestIdleCallback(carregar, { timeout: 3000 });
+    else setTimeout(carregar, 1200);
+  }
+  if (document.readyState === 'complete') agendar();
+  else window.addEventListener('load', agendar, { once: true });
+})('https://connect.facebook.net/en_US/fbevents.js');
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1969205817041828&ev=PageView&noscript=1"
@@ -862,16 +893,6 @@ src="https://www.facebook.com/tr?id=1969205817041828&ev=PageView&noscript=1"
   </div>
 </div>
 
-<!-- ==========================================================================
-     AVISO DE COOKIES (LGPD) — o pixel grava cookie, então precisa ser dito.
-     O "Saiba mais" aponta para politica-de-privacidade.html, que é onde a
-     finalidade da coleta e os direitos do titular estão por extenso.
-     Começa com [hidden]; o JS mostra 1,5s depois do load.
-     ========================================================================== -->
-<div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies" hidden>
-  <p class="cookie__text">Este site usa cookies para medir o desempenho dos anúncios e entender como as páginas são usadas. Ao continuar navegando, você concorda com isso. <a href="politica-de-privacidade.html">Saiba mais</a>.</p>
-  <button class="btn btn--primary cookie__ok" id="cookie-ok" type="button">Entendi</button>
-</div>
 
 <!-- Google Analytics 4 — o ID mora em js/analytics.js e em mais lugar
      nenhum. Ver o cabeçalho daquele arquivo para o porquê. -->

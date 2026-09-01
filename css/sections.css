@@ -12,8 +12,12 @@
   display: flex;
   align-items: flex-end;
   min-height: 100svh;
-  /* respiro maior no topo: a navbar não tem mais fundo escuro atrás */
-  padding-top: calc(var(--nav-h) + var(--sp-10));
+  /* Espaço entre a navbar e o título. No celular o --sp-10 (8rem) empurrava o
+     h1 quase 200px para baixo e sobrava um vazio grande logo na chegada — a
+     primeira dobra é o lugar mais caro da página para gastar com nada.
+     Aqui fica o suficiente para a navbar não encostar; no desktop, onde há
+     altura sobrando, o respiro original volta (ver @media 1024). */
+  padding-top: calc(var(--nav-h) + var(--sp-7));
   padding-bottom: var(--sp-9);
   background: var(--paper-100);
   overflow: hidden;
@@ -62,7 +66,10 @@
 }
 
 @media (min-width: 1024px) {
-  .hero { align-items: center; }
+  .hero {
+    align-items: center;
+    padding-top: calc(var(--nav-h) + var(--sp-9));
+  }
   .hero__inner { max-width: 68rem; }
 }
 
@@ -444,8 +451,7 @@
    Reaproveita a .hero inteira — mesma altura, mesma ancoragem embaixo, mesmo
    ritmo de tipo. O que muda é só o que existe a mais aqui: o número grande e a
    fileira de atalhos. Assim a página de erro não é "outra página": é a hero do
-   site com outro conteúdo, e herda de graça o intro do GSAP, o recolhimento da
-   faixa de cookies e o FAB.
+   site com outro conteúdo, e herda de graça o intro do GSAP e o FAB.
    ========================================================================== */
 
 /* O número é mono, como toda numeração do site (passos, FAQ). Em --muted-dim

@@ -9,8 +9,23 @@ import { prefersReducedMotion } from './main.js';
 /** Instância única. Fica null quando o movimento está desligado. */
 export let lenis = null;
 
+/**
+ * O Lenis existe para suavizar a RODA DO MOUSE. Ele nasce com
+ * `syncTouch: false` — de propósito, porque no toque a inércia nativa do
+ * sistema é melhor. Só que num celular não existe roda: lá ele não suaviza
+ * absolutamente nada, e mesmo assim custa um laço de requestAnimationFrame
+ * permanente mais um ScrollTrigger.update a cada evento de scroll.
+ *
+ * Era custo puro, e num aparelho fraco é justamente onde dói. O mesmo teste
+ * que a folha de estilo usa para os efeitos de hover decide aqui.
+ */
+function ponteiroGrosso() {
+  return !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+}
+
 export function initLenis() {
   if (prefersReducedMotion() || typeof window.Lenis === 'undefined') return null;
+  if (ponteiroGrosso()) return null;
 
   lenis = new window.Lenis({
     lerp: 0.09,

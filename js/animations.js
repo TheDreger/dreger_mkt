@@ -110,7 +110,17 @@ export function initNavbar() {
   // Duas zonas independentes, porque a navbar mora no topo da viewport e o
   // botão flutuante no rodapé: um bloco preto pode cobrir um e não o outro.
   const zona = (className, start, end) => {
-    let over = 0;
+    /* Conjunto, não contador.
+
+       Com contador, um trigger que dispara isActive duas vezes seguidas — o que
+       acontece no ScrollTrigger.refresh() que roda quando as fontes carregam —
+       somava 2 para uma seção só. Ao sair, voltava para 1 e a classe ficava
+       grudada: a navbar seguia invertida sobre fundo claro, ou seja, creme
+       sobre creme. Não sumia, ficava ilegível — e só às vezes, porque depende
+       do refresh coincidir com a seção escura.
+
+       Registrar a seção num Set é idempotente: entrar duas vezes é entrar uma. */
+    const ativas = new Set();
     const alvo = className === 'is-over-dark' ? [nav, document.documentElement] : [document.documentElement];
 
     darks.forEach((section) => {
@@ -119,8 +129,9 @@ export function initNavbar() {
         start,
         end,
         onToggle: (self) => {
-          over = Math.max(0, over + (self.isActive ? 1 : -1));
-          alvo.forEach((el) => el.classList.toggle(className, over > 0));
+          if (self.isActive) ativas.add(section);
+          else ativas.delete(section);
+          alvo.forEach((el) => el.classList.toggle(className, ativas.size > 0));
         }
       });
     });

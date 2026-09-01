@@ -124,7 +124,6 @@
 
 .section--dark .btn--primary,
 .navmenu .btn--primary,
-.cookie .btn--primary,
 .nav.is-over-dark .btn--primary {
   background: var(--paper-100);
   color: var(--ink-900);
@@ -132,7 +131,6 @@
 
 .section--dark .btn--primary:hover,
 .navmenu .btn--primary:hover,
-.cookie .btn--primary:hover,
 .nav.is-over-dark .btn--primary:hover { background: var(--paper-200); }
 
 /* CIANO 1b (DESIGN.md §13.2) — o CTA final é o ponto mais brilhante da
@@ -549,6 +547,12 @@
    deformar. Vazio (modais de projeto) ele some por completo.            */
 .modal__banner {
   flex: none;
+  /* `width: 100%` é obrigatório junto do max-height abaixo. Com aspect-ratio e
+     largura automática, quando o max-height corta a altura o CSS preserva a
+     proporção ENCOLHENDO A LARGURA — a imagem ficava estreita e sobrava uma
+     faixa do fundo à direita. Com a largura fixada, a proporção cede e o
+     object-fit: cover faz o corte, que é o comportamento desejado. */
+  width: 100%;
   aspect-ratio: 16 / 9;
   /* teto de altura: em painel largo o 16/9 puro comia quase toda a altura
      útil do card e sobrava um corpo rolável de ~30px. O object-fit: cover
@@ -1030,9 +1034,7 @@
 .fab {
   position: fixed;
   right: var(--gutter);
-  /* `--cookie-h` é posto pelo initCookie (js/main.js) com a altura real da
-     faixa de cookies. Sem faixa vale 0 e o botão fica onde sempre esteve. */
-  bottom: calc(var(--sp-5) + var(--cookie-h, 0px));
+  bottom: var(--sp-5);
   z-index: var(--z-fab);
   display: grid;
   place-items: center;
@@ -1351,70 +1353,3 @@ body.is-locked .fab {
   }
 }
 
-/* ==========================================================================
-   16. Aviso de cookies (LGPD)
-   Bloco preto do design system, nada de cor nova. Entra deslizando de baixo,
-   uma vez só; `Entendi` grava a escolha e ela não volta.
-   ========================================================================== */
-.cookie {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  /* acima do FAB, abaixo do modal: com um modal aberto a faixa fica atrás do
-     backdrop, que é onde ela deve estar */
-  z-index: calc(var(--z-fab) + 5);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--sp-3);
-  padding: var(--sp-3) var(--gutter) calc(var(--sp-3) + env(safe-area-inset-bottom));
-  background: var(--ink-900);
-  border-top: 1px solid var(--line-light);
-  color: var(--paper-on-dark);
-  font-size: var(--fs-sm);
-  transform: translateY(100%);
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-
-.cookie.is-visible { transform: translateY(0); }
-
-.cookie__text {
-  max-width: 76ch;
-  font-size: var(--fs-sm);
-  line-height: 1.45;
-  color: var(--paper-on-dark);
-}
-
-/* botão compacto: um aviso de cookie não pode ter o mesmo peso visual de um
-   CTA. Mantém 44px de alvo de toque, que é o piso da §9. */
-.cookie__ok {
-  flex: none;
-  min-height: 44px;
-  padding: var(--sp-2) var(--sp-5);
-  font-size: var(--fs-sm);
-}
-
-/* menu ou modal aberto: a faixa sai da frente junto com o FAB */
-body.is-locked .cookie {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-@media (min-width: 640px) {
-  .cookie {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--sp-6);
-    padding-block: var(--sp-3);
-  }
-
-  /* o FAB mora no canto direito: a faixa não deixa o botão ficar embaixo dele */
-  .cookie__ok { margin-right: calc(56px + var(--sp-4)); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cookie { transition: none; }
-}

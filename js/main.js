@@ -52,7 +52,6 @@ function boot() {
   initMenu();
   initAnchors();
   initOrderBar();
-  initCookie();
   initFab();
   initModals();
   initMarquee();
@@ -183,123 +182,6 @@ function initMenu() {
 
   // ao passar para desktop o menu deixa de existir
   mqDesktop().addEventListener('change', (e) => { if (e.matches && open) toggle(false); });
-}
-
-/* ==========================================================================
-   Aviso de cookies (LGPD)
-   O pixel da Meta grava cookie, então o visitante precisa ser avisado. Faixa
-   discreta, uma vez só, escolha guardada em localStorage.
-   ========================================================================== */
-const COOKIE_KEY = 'dregermkt:cookies-ok';
-
-function initCookie() {
-  const bar = document.getElementById('cookie');
-  const ok = document.getElementById('cookie-ok');
-  if (!bar || !ok) return;
-
-  // localStorage pode lançar (janela anônima, site data bloqueado). Se não dá
-  // para ler, o certo é MOSTRAR o aviso — o silêncio não vale como consentimento.
-  let jaAceitou = false;
-  try { jaAceitou = localStorage.getItem(COOKIE_KEY) === '1'; } catch { /* mostra */ }
-  if (jaAceitou) return;
-
-  /**
-   * Publica a altura da faixa. Consomem: o FAB, que sobe o equivalente
-   * (components.css §15), e o `body`, que ganha o mesmo tanto de padding-bottom
-   * para o último bloco do documento poder rolar acima da faixa.
-   */
-  const medir = () => {
-    document.documentElement.style.setProperty(
-      '--cookie-h',
-      bar.hidden ? '0px' : `${bar.offsetHeight}px`
-    );
-  };
-
-  // A faixa entra no LAYOUT agora, não na hora de aparecer — ela já nasce fora
-  // da tela (transform: translateY(100%)), então continua invisível. O que muda
-  // é que a altura dela fica reservada desde a primeira pintura, e o FAB e o fim
-  // do documento nunca precisam se mexer depois. Publicar `--cookie-h` só no
-  // fim empurraria os dois com a página parada, que é o que o CLS mede.
-  bar.hidden = false;
-  medir();
-
-  /* ------------------------------------------------------------------------
-     QUANDO mostrar.
-
-     A faixa é fixa no rodapé (§4) e o CTA da hero termina a ~70px do fim da
-     viewport no celular — menos do que qualquer faixa com o texto do §4 ocupa
-     (~82px no mínimo, com 3 linhas). Os dois requisitos do §4 não cabem juntos
-     na chegada: ou a faixa cobre o CTA mais importante da página, ou espera.
-
-     Ela espera. Fica no ar enquanto os 1,5s já passaram E o CTA da hero não
-     divide espaço com ela — na prática, aparece no primeiro scroll e recolhe
-     sozinha se o visitante voltar ao topo. O aviso continua chegando cedo e
-     sozinho, sem custar o clique que a página inteira existe para conseguir.
-
-     É toggle e não um "mostrar uma vez" de propósito: com o latch, voltar ao
-     topo trazia o CTA de volta para baixo da faixa. Como a faixa entra e sai
-     pela mesma transição de transform, o recolhimento é lido como intenção, não
-     como piscada.
-     ------------------------------------------------------------------------ */
-  const ctasHero = document.querySelector('.hero__ctas');
-
-  /* Histerese. Entrar e sair no MESMO pixel faz a faixa piscar: parado em cima
-     da fronteira, um tremor de rolagem de meia dúzia de pixels — trackpad,
-     inércia do celular — liga e desliga a faixa sem parar. Com a folga, ela só
-     entra quando o CTA já subiu 48px acima da faixa, e só sai quando ele de
-     fato invade. Entre os dois limites, nada acontece. */
-  const FOLGA = 48;
-
-  /**
-   * true quando nenhum CTA da hero divide espaço com a faixa.
-   * @param {number} folga  margem exigida acima da faixa, em px
-   */
-  const heroLivre = (folga) => {
-    if (!ctasHero) return true;
-    const r = ctasHero.getBoundingClientRect();
-    const topoDaFaixa = window.innerHeight - bar.offsetHeight;
-    return r.bottom <= topoDaFaixa - folga || r.top >= window.innerHeight;
-  };
-
-  let prazoCumprido = false;
-  let dispensada = false;
-
-  const sincronizar = () => {
-    if (dispensada || !prazoCumprido) return;
-
-    const visivel = bar.classList.contains('is-visible');
-    if (!visivel && heroLivre(FOLGA)) bar.classList.add('is-visible');
-    else if (visivel && !heroLivre(0)) bar.classList.remove('is-visible');
-  };
-
-  // um teste por frame: o scroll dispara dezenas de vezes por segundo e
-  // getBoundingClientRect força layout.
-  let frame = 0;
-  function agendar() {
-    if (frame) return;
-    frame = requestAnimationFrame(() => { frame = 0; sincronizar(); });
-  }
-
-  const fechar = () => {
-    dispensada = true;
-    window.removeEventListener('scroll', agendar);
-    bar.classList.remove('is-visible');
-    try { localStorage.setItem(COOKIE_KEY, '1'); } catch { /* segue sem gravar */ }
-
-    const sumir = () => {
-      bar.hidden = true;
-      document.documentElement.style.setProperty('--cookie-h', '0px');
-    };
-
-    if (prefersReducedMotion()) sumir();
-    else bar.addEventListener('transitionend', sumir, { once: true });
-  };
-
-  ok.addEventListener('click', fechar);
-  window.addEventListener('resize', () => { medir(); sincronizar(); }, { passive: true });
-  window.addEventListener('scroll', agendar, { passive: true });
-
-  setTimeout(() => { prazoCumprido = true; sincronizar(); }, 1500);
 }
 
 /* ==========================================================================
