@@ -64,8 +64,14 @@ export function scrollToHash(hash) {
   const target = document.querySelector(hash);
   if (!target) return;
 
+  // A distância que a âncora precisa descontar é onde a navbar TERMINA na
+  // tela, não a altura dela. As duas coisas divergiram quando a navbar passou
+  // a descer abaixo da barra de status: num aparelho com notch e barra de
+  // endereço embaixo, offsetHeight ignora a folga e o título parava atrás dela.
+  // A navbar é `position: fixed`, então o bottom do rect já é medido a partir
+  // do topo do viewport — é exatamente o número que queremos.
   const nav = document.getElementById('nav');
-  const offset = -((nav?.offsetHeight || 64) + 24);
+  const offset = -((nav ? nav.getBoundingClientRect().bottom : 76) + 24);
 
   if (lenis) {
     lenis.scrollTo(target, { offset, duration: 1.1 });

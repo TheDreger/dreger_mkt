@@ -17,7 +17,7 @@
      primeira dobra é o lugar mais caro da página para gastar com nada.
      Aqui fica o suficiente para a navbar não encostar; no desktop, onde há
      altura sobrando, o respiro original volta (ver @media 1024). */
-  padding-top: calc(var(--nav-h) + var(--sp-7));
+  padding-top: calc(var(--safe-top) + var(--nav-h) + var(--sp-7));
   padding-bottom: var(--sp-9);
   background: var(--paper-100);
   overflow: hidden;
@@ -68,7 +68,7 @@
 @media (min-width: 1024px) {
   .hero {
     align-items: center;
-    padding-top: calc(var(--nav-h) + var(--sp-9));
+    padding-top: calc(var(--safe-top) + var(--nav-h) + var(--sp-9));
   }
   .hero__inner { max-width: 68rem; }
 }
@@ -339,7 +339,7 @@
 
 @media (min-width: 1024px) {
   .faq__wrap { display: grid; grid-template-columns: 4fr 8fr; gap: var(--sp-8); align-items: start; }
-  .faq__head { position: sticky; top: calc(var(--nav-h) + var(--sp-6)); }
+  .faq__head { position: sticky; top: calc(var(--safe-top) + var(--nav-h) + var(--sp-6)); }
   .faq__head .section__intro { margin-bottom: 0; }
 }
 
@@ -496,7 +496,7 @@
    porque a .hero tem padding-top próprio (--nav-h + --sp-10). Numa .section
    comum sobra só o --sec-pad, que no celular cai para 5rem — menos que a
    altura da navbar, e o texto encosta nela. */
-.section--topo { padding-top: calc(var(--nav-h) + var(--sec-pad)); }
+.section--topo { padding-top: calc(var(--safe-top) + var(--nav-h) + var(--sec-pad)); }
 
 .legal {
   /* ~68 caracteres por linha: acima disso o olho perde a volta da linha, e uma

@@ -38,7 +38,19 @@ function boot() {
   const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   const reduced = prefersReducedMotion();
 
-  if (hasGsap) window.gsap.registerPlugin(window.ScrollTrigger);
+  if (hasGsap) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+
+    /* No celular a barra de endereço recolhe e reaparece conforme você rola.
+       Isso dispara um `resize`, e o resize faz o ScrollTrigger remedir TODOS
+       os gatilhos no meio da rolagem. É engasgo garantido, e num navegador com
+       a barra embaixo (o Brave no iPhone) acontece o tempo todo.
+
+       `ignoreMobileResize` manda ignorar o resize que só mudou a ALTURA num
+       aparelho de toque — que é exatamente o caso da barra de endereço.
+       Girar a tela muda a largura, então continua remedindo normalmente. */
+    window.ScrollTrigger.config({ ignoreMobileResize: true });
+  }
 
   // Primeiro de tudo, e fora de qualquer condicional: os links de WhatsApp
   // são o caminho de conversão da página. Não podem depender do GSAP, que vem

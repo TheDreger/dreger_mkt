@@ -180,7 +180,11 @@
    ========================================================================== */
 .nav {
   position: fixed;
-  inset: var(--sp-3) var(--gutter) auto;
+  /* --safe-top, e não zero: com viewport-fit=cover o topo do viewport fica
+     DEBAIXO da barra de status em quem põe a barra de endereço embaixo (o
+     Brave no iPhone faz isso por padrão). Sem esta folga a navbar nasce atrás
+     do relógio: some, ou aparece colada no topo cortada pela metade. */
+  inset: calc(var(--safe-top) + var(--sp-3)) var(--gutter) auto;
   z-index: var(--z-nav);
   display: flex;
   align-items: center;
@@ -311,8 +315,8 @@
   flex-direction: column;
   justify-content: flex-start;
   gap: var(--sp-2);
-  padding: calc(var(--sp-8) + env(safe-area-inset-top)) var(--gutter)
-           calc(var(--sp-7) + env(safe-area-inset-bottom));
+  padding: calc(var(--sp-8) + var(--safe-top)) var(--gutter)
+           calc(var(--sp-7) + var(--safe-bottom));
   border-radius: 0;
   background: var(--ink-900);
   color: var(--paper-on-dark);
@@ -616,7 +620,7 @@
 /* --- CTA fixo ---------------------------------------------------------- */
 .modal__foot {
   flex: none;
-  padding: var(--sp-4) var(--sp-5) calc(var(--sp-5) + env(safe-area-inset-bottom));
+  padding: var(--sp-4) var(--sp-5) calc(var(--sp-5) + var(--safe-bottom));
   border-top: 1px solid var(--line-dark);
   background: var(--paper-100);
 }
@@ -707,7 +711,7 @@
     border: 0;
   }
 
-  .modal__head { padding-top: calc(var(--sp-5) + env(safe-area-inset-top)); }
+  .modal__head { padding-top: calc(var(--sp-5) + var(--safe-top)); }
 
   /* a tela é curta: o banner cede espaço para a lista, que é o que decide */
   .modal__banner { max-height: 24dvh; border-radius: 0; }
@@ -1034,7 +1038,7 @@
 .fab {
   position: fixed;
   right: var(--gutter);
-  bottom: var(--sp-5);
+  bottom: calc(var(--sp-5) + var(--safe-bottom));
   z-index: var(--z-fab);
   display: grid;
   place-items: center;

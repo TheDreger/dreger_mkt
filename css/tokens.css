@@ -106,4 +106,18 @@
 
   /* --- Altura da navbar (DESIGN.md §6: 64px, encolhe para 56px) --------- */
   --nav-h: 64px;
+
+  /* --- Área segura do aparelho ------------------------------------------
+     O <meta viewport> tem `viewport-fit=cover`: a página é desenhada de ponta
+     a ponta da tela, inclusive DEBAIXO da barra de status e do indicador de
+     home. Quem tem a barra de endereço em cima (Safari e Chrome no iPhone)
+     nunca sente isso, porque a própria barra do navegador ocupa a faixa do
+     notch e sobra zero. Já o Brave no iPhone põe a barra de endereço EMBAIXO
+     por padrão: o topo da página vai para debaixo do relógio, e aí qualquer
+     coisa fixada a 12px do topo nasce escondida atrás da barra de status.
+
+     Estes dois valores são a folga que o aparelho pede. O fallback 0px vale
+     para todo mundo que não tem notch — desktop incluso, onde somam nada. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }

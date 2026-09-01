@@ -154,11 +154,44 @@ const REVEAL_DUR = 0.32;  // --dur-base, era --dur-slow
 const REVEAL_STAGGER = 0.06; // era 0.08
 
 export function initReveals() {
+  /* IntersectionObserver, e não um ScrollTrigger por elemento.
+
+     Havia 47 reveals soltos na página. Cada um virava um ScrollTrigger, e o
+     ScrollTrigger precisa MEDIR cada gatilho: no boot ele fazia 47 leituras de
+     layout em sequência, dentro de uma tarefa só. Era essa a travada da entrada
+     da hero — a animação começava exatamente enquanto a thread estava presa
+     medindo elementos que ainda nem estavam na tela. Cada refresh (fonte que
+     carrega, barra do navegador que recolhe) pagava a conta de novo.
+
+     O IntersectionObserver faz a mesma pergunta — "já entrou na tela?" — fora
+     da thread principal e sem medir nada no boot. Os gatilhos da página caem
+     de 51 para 21 — sobram só os que de fato precisam de posição contínua:
+     navbar, passos, FAQ, contadores e medidor.
+
+     A animação em si continua idêntica: mesmo y, mesma duração, mesmo
+     stagger, mesmo `once`. Só mudou quem avisa a hora. */
+  const io = new IntersectionObserver((entradas, obs) => {
+    entradas.forEach((entrada) => {
+      if (!entrada.isIntersecting) return;
+      obs.unobserve(entrada.target);      // `once: true` do ScrollTrigger
+      entrada.target.__revelar();
+    });
+  }, {
+    // `top 80%` do ScrollTrigger: dispara quando o topo do elemento cruza 80%
+    // da altura da tela. Encolher a margem de baixo em 20% dá o mesmo ponto.
+    rootMargin: '0px 0px -20% 0px'
+  });
+
+  const observar = (alvo, revelar) => {
+    alvo.__revelar = revelar;
+    io.observe(alvo);
+  };
+
   gsap().utils.toArray('[data-stagger]').forEach((group) => {
     const items = group.querySelectorAll('.reveal');
     if (!items.length) return;
 
-    gsap().fromTo(items,
+    observar(group, () => gsap().fromTo(items,
       { opacity: 0, y: REVEAL_Y },
       {
         opacity: 1, y: 0, duration: REVEAL_DUR, ease: 'power3.out',
@@ -166,22 +199,20 @@ export function initReveals() {
         // clearProps: sem isto o GSAP deixa um `transform: translate(0,0)`
         // inline no card, e o inline vence o `:hover` do CSS — o salto do
         // item 10 simplesmente não acontecia em nada que fosse `.reveal`.
-        clearProps: 'transform',
-        scrollTrigger: { trigger: group, start: 'top 80%', once: true }
-      });
+        clearProps: 'transform'
+      }));
   });
 
   // reveals soltos (que não estão dentro de um [data-stagger])
   gsap().utils.toArray('.reveal').forEach((el) => {
     if (el.closest('[data-stagger]')) return;
 
-    gsap().fromTo(el,
+    observar(el, () => gsap().fromTo(el,
       { opacity: 0, y: REVEAL_Y },
       {
         opacity: 1, y: 0, duration: REVEAL_DUR, ease: 'power3.out',
-        clearProps: 'transform',   /* idem: libera o :hover do CSS */
-        scrollTrigger: { trigger: el, start: 'top 80%', once: true }
-      });
+        clearProps: 'transform'   /* idem: libera o :hover do CSS */
+      }));
   });
 }
 
