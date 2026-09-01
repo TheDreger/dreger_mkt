@@ -166,25 +166,21 @@ function projectContent(id) {
 
   const poster = `assets/img/portfolio/${p.slug}.webp`;
 
-  // Só a gravação do CELULAR. O par desktop saiu: é de lá que quase nenhum
-  // cliente chega, o vídeo largo empurrava a lista para fora da tela, e um
-  // projeto (05) nem tinha o arquivo desktop — a fonte dava 404 calado.
-  // Sem gravação (07, que não tem par mobile): o poster sozinho.
+  /* Print, não gravação.
+
+     O <video> se mostrou pouco confiável no celular de verdade: o WebKit do
+     iOS não desenha o poster com preload="none", o autoplay cai no Modo de
+     Baixo Consumo, e o resultado para o visitante era uma caixa vazia — pior
+     que não ter nada. Um <img> aparece sempre, em qualquer aparelho, sem
+     depender de codec nem de política de autoplay.
+
+     `p.video` continua distinguindo os dois enquadramentos: quem tem gravação
+     mobile tem também o print vertical do celular (-mob), e o resto usa o
+     print largo. Os arquivos de vídeo seguem em assets/video/ caso um dia
+     valha a pena voltar atrás. */
   const gallery = p.video
-    ? `
-      <!-- preload="metadata", não "none": com "none" o WebKit do iOS nem
-           inicializa o elemento e NÃO desenha o poster — e se o autoplay
-           estiver bloqueado (Modo de Baixo Consumo, por exemplo) o visitante
-           via só uma caixa vazia. "metadata" custa alguns KB e garante que o
-           print da página apareça mesmo sem o vídeo rodar. -->
-      <span class="ph--tall">
-        <video muted loop playsinline preload="metadata"
-               poster="assets/img/portfolio/${p.slug}-mob.webp"
-               aria-label="Gravação da página de ${p.name} no celular">
-          <source src="assets/video/${p.slug}-mob.webm" type="video/webm">
-          <source src="assets/video/${p.slug}-mob.mp4" type="video/mp4">
-        </video>
-      </span>`
+    ? `<span class="ph--tall"><img src="assets/img/portfolio/${p.slug}-mob.webp"
+             alt="Página de ${p.name} no celular" loading="lazy" decoding="async"></span>`
     : `<span class="ph--shot"><img src="${poster}" alt="Página de ${p.name}" loading="lazy" decoding="async"></span>`;
 
   return {
@@ -252,7 +248,6 @@ function openModal(data, trigger) {
   modal.querySelector('.modal__body').scrollTop = 0;
   stopScroll();
 
-  playModalVideos();
 
   // animação de entrada (DESIGN.md §6)
   if (prefersReducedMotion() || !window.gsap) {
@@ -336,11 +331,3 @@ function trapFocus(e) {
   }
 }
 
-/** Vídeo do modal só roda se o usuário não pediu menos movimento. */
-function playModalVideos() {
-  if (prefersReducedMotion()) return;
-
-  modal.querySelectorAll('#modal-gallery video').forEach((v) => {
-    v.play().catch(() => { /* autoplay bloqueado: fica no poster */ });
-  });
-}
