@@ -110,29 +110,33 @@ src="https://www.facebook.com/tr?id=1969205817041828&ev=PageView&noscript=1"
 
 <!-- Fontes servidas pelo próprio domínio (css/fonts.css explica o porquê).
 
-     São as CINCO faces que a primeira dobra desenha, medidas no navegador, não
-     supostas: DM Sans 700 no h1 (o elemento de LCP), DM Sans 500 no botão,
-     DM Sans 400 no texto de apoio, DM Mono 500 no "mkt" do logo e no eyebrow,
-     DM Mono 400 na linha de resposta. As outras cinco entram por unicode-range
-     quando forem precisas.
+     UMA face pre-carregada, e nao duas nem cinco. Medido a 1.6 e a 0.7 Mbps,
+     com quatro variantes:
 
-     Por que preload e não deixar o CSS pedir: uma fonte citada só dentro do CSS
-     só começa a baixar depois que o navegador buscou E interpretou a folha de
-     estilo. O PageSpeed mostrava essa fila — HTML, depois estilo.css, só então
-     a fonte, 253ms no fim da corrente. O preload sai junto com o HTML e corta a
-     dependência. Com font-display: swap, chegar tarde não deixa o texto
-     invisível: ele aparece na fonte de sistema e TROCA depois, e é essa troca,
-     acontecendo em pedaços, que faz o Speed Index piorar.
+       preloads          FCP a 1.6Mbps    FCP a 0.7Mbps
+       nenhum                 1268ms           2196ms
+       so a do h1 (700)       1176ms           2196ms
+       700 + 400              1392ms           2656ms
+       as cinco da dobra      1748ms           3356ms
 
-     A ordem importa: o navegador começa por cima, e a primeira é a face do h1.
+     Cada preload a mais ATRASA o primeiro paint. O motivo: preload compete por
+     banda com o estilo.css, que bloqueia a renderizacao. Enquanto a fonte extra
+     baixa, a folha de estilo espera -- e sem ela nada e desenhado. Numa conexao
+     boa isso nao aparece; numa ruim custa mais de um segundo.
 
-     `crossorigin` é obrigatório mesmo sendo mesma origem: fonte é sempre
-     requisição CORS, e sem ele o browser baixa o arquivo duas vezes. -->
+     Entao vale a pena so para a face do elemento que define o LCP, que e o h1
+     em DM Sans 700. As outras quatro da primeira dobra vem pelo CSS: com
+     font-display: swap elas nao seguram nada, o texto aparece na fonte de
+     sistema e troca quando chegam.
+
+     Registro do erro para nao repetir: eu havia pre-carregado as cinco, medindo
+     num servidor local. Localhost tem banda infinita, entao a disputa que causa
+     o problema simplesmente nao existe la, e o teste mostrou melhora. So com
+     limitacao real de banda a regressao apareceu.
+
+     `crossorigin` e obrigatorio mesmo sendo mesma origem: fonte e sempre
+     requisicao CORS, e sem ele o browser baixa o arquivo duas vezes. -->
 <link rel="preload" href="assets/fonts/dm-sans-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/dm-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/dm-sans-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/dm-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- CSS: ordem obrigatória — fontes → tokens → base → components → sections -->
 <!-- Um arquivo so, gerado por scripts/build-css.mjs a partir de fonts, tokens,
