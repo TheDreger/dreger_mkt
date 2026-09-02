@@ -143,7 +143,12 @@ function serviceContent(key) {
   // item 4: UMA imagem, em banner 16/9 no topo do painel. Sem grid de
   // galeria e sem slot vazio — era ele que inflava a altura do modal.
   const banner = s.img
-    ? `<img src="${s.img}" alt="Exemplo de ${s.title}" loading="lazy" decoding="async">`
+    ? `<img src="${s.img}"
+            srcset="${s.img.replace('.webp', '-480.webp')} 480w,
+                    ${s.img.replace('.webp', '-960.webp')} 960w,
+                    ${s.img} 1200w"
+            sizes="(min-width: 1024px) 720px, 100vw"
+            alt="Exemplo de ${s.title}" loading="lazy" decoding="async">`
     : '';
 
   return {
@@ -179,9 +184,14 @@ function projectContent(id) {
      print largo. Os arquivos de vídeo seguem em assets/video/ caso um dia
      valha a pena voltar atrás. */
   const gallery = p.video
-    ? `<span class="ph--tall"><img src="assets/img/portfolio/${p.slug}-mob.webp"
+    ? `<span class="ph--tall"><img src="assets/img/portfolio/${p.slug}-mob-700.webp"
              alt="Página de ${p.name} no celular" loading="lazy" decoding="async"></span>`
-    : `<span class="ph--shot"><img src="${poster}" alt="Página de ${p.name}" loading="lazy" decoding="async"></span>`;
+    : `<span class="ph--shot"><img src="${poster.replace('.webp', '-900.webp')}"
+             srcset="${poster.replace('.webp', '-480.webp')} 480w,
+                     ${poster.replace('.webp', '-900.webp')} 900w,
+                     ${poster} 1600w"
+             sizes="(min-width: 1024px) 700px, 100vw"
+             alt="Página de ${p.name}" loading="lazy" decoding="async"></span>`;
 
   return {
     eyebrow: 'Projeto',

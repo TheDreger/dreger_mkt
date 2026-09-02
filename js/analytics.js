@@ -50,9 +50,24 @@ function carregarTag() {
   document.head.appendChild(s);
 }
 
+/* Mesmo gatilho do pixel da Meta em index.html: a primeira interacao de
+   verdade, ou 5s -- o que vier antes. A folga do navegador logo apos o load
+   parece um bom momento, mas e justamente a janela em que o PageSpeed mede
+   travamento, e o gtag.js sozinho tem 171KB. Nada se perde: 'js' e 'config'
+   ja estao no dataLayer, e o gtag.js processa a fila inteira quando chega. */
 function agendar() {
-  if (window.requestIdleCallback) requestIdleCallback(carregarTag, { timeout: 3000 });
-  else setTimeout(carregarTag, 1200);
+  const TETO = 5000;
+  const eventos = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
+  const opcoes = { once: true, passive: true, capture: true };
+  const relogio = setTimeout(disparar, TETO);
+
+  function disparar() {
+    clearTimeout(relogio);
+    eventos.forEach((e) => window.removeEventListener(e, disparar, opcoes));
+    carregarTag();
+  }
+
+  eventos.forEach((e) => window.addEventListener(e, disparar, opcoes));
 }
 
 if (document.readyState === 'complete') agendar();

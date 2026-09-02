@@ -46,11 +46,31 @@ fbq('track', 'PageView');
     t.src = src;
     document.head.appendChild(t);
   }
-  // depois do load, e na primeira folga do navegador. O teto de 3s garante
-  // que o evento saia mesmo numa aba que nunca fica ociosa.
+  /* Gatilho: a primeira interacao de verdade, ou 5s -- o que vier antes.
+     Antes era requestIdleCallback com teto de 3s. Parece tarde, mas nao e: num
+     celular a primeira folga do navegador acontece logo depois do load, que e
+     exatamente a janela em que o PageSpeed mede travamento. Os 105KB do
+     fbevents caiam ali dentro.
+
+     Esperar a interacao tira esse peso da janela inteira, e nada se perde:
+     `init` e `PageView` ja estao na fila do stub desde a primeira linha do
+     documento, e o script processa a fila quando chega.
+
+     O custo, para ficar dito: quem abrir a pagina e sair em menos de 5s sem
+     encostar na tela nao gera PageView. E o unico visitante afetado, e nao e
+     publico de remarketing util. A conversao que importa -- o clique no
+     WhatsApp -- e uma interacao por definicao, entao nunca cai nesse caso. */
   function agendar() {
-    if (window.requestIdleCallback) requestIdleCallback(carregar, { timeout: 3000 });
-    else setTimeout(carregar, 1200);
+    var TETO = 5000;
+    var eventos = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
+    var opcoes = { once: true, passive: true, capture: true };
+    var relogio = setTimeout(disparar, TETO);
+    function disparar() {
+      clearTimeout(relogio);
+      eventos.forEach(function (e) { window.removeEventListener(e, disparar, opcoes); });
+      carregar();
+    }
+    eventos.forEach(function (e) { window.addEventListener(e, disparar, opcoes); });
   }
   if (document.readyState === 'complete') agendar();
   else window.addEventListener('load', agendar, { once: true });
@@ -312,22 +332,34 @@ src="https://www.facebook.com/tr?id=1969205817041828&ev=PageView&noscript=1"
       <div class="marquee" data-dir="-1">
         <div class="marquee__track">
           <button class="pcard" type="button" data-project="01">
-            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-01-instituto-barbato.webp" alt="Página de Instituto Barbato aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-01-instituto-barbato-900.webp"
+                     srcset="assets/img/portfolio/portfolio-01-instituto-barbato-480.webp 480w,
+                             assets/img/portfolio/portfolio-01-instituto-barbato-900.webp 900w"
+                     sizes="(min-width: 1024px) 410px, 250px" alt="Página de Instituto Barbato aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
             <span class="pcard__name">Instituto Barbato</span>
             <span class="pcard__niche">Saúde</span>
           </button>
           <button class="pcard" type="button" data-project="02">
-            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-02-metodo-impacto.webp" alt="Página de Método Impacto aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-02-metodo-impacto-900.webp"
+                     srcset="assets/img/portfolio/portfolio-02-metodo-impacto-480.webp 480w,
+                             assets/img/portfolio/portfolio-02-metodo-impacto-900.webp 900w"
+                     sizes="(min-width: 1024px) 410px, 250px" alt="Página de Método Impacto aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
             <span class="pcard__name">Método Impacto</span>
             <span class="pcard__niche">Infoproduto</span>
           </button>
           <button class="pcard" type="button" data-project="03">
-            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-03-grupo-xadrez.webp" alt="Página de Grupo Xadrez aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-03-grupo-xadrez-900.webp"
+                     srcset="assets/img/portfolio/portfolio-03-grupo-xadrez-480.webp 480w,
+                             assets/img/portfolio/portfolio-03-grupo-xadrez-900.webp 900w"
+                     sizes="(min-width: 1024px) 410px, 250px" alt="Página de Grupo Xadrez aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
             <span class="pcard__name">Grupo Xadrez</span>
             <span class="pcard__niche">Serviços</span>
           </button>
           <button class="pcard" type="button" data-project="04">
-            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-04-deivide-bartholomeu.webp" alt="Página de Deivide Bartholomeu aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-04-deivide-bartholomeu-900.webp"
+                     srcset="assets/img/portfolio/portfolio-04-deivide-bartholomeu-480.webp 480w,
+                             assets/img/portfolio/portfolio-04-deivide-bartholomeu-900.webp 900w"
+                     sizes="(min-width: 1024px) 410px, 250px" alt="Página de Deivide Bartholomeu aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
             <span class="pcard__name">Deivide Bartholomeu</span>
             <span class="pcard__niche">Marca pessoal</span>
           </button>
@@ -337,22 +369,34 @@ src="https://www.facebook.com/tr?id=1969205817041828&ev=PageView&noscript=1"
       <div class="marquee" data-dir="1">
         <div class="marquee__track">
           <button class="pcard" type="button" data-project="05">
-            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-05-barbato-bio.webp" alt="Página de Barbato Bio aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-05-barbato-bio-900.webp"
+                     srcset="assets/img/portfolio/portfolio-05-barbato-bio-480.webp 480w,
+                             assets/img/portfolio/portfolio-05-barbato-bio-900.webp 900w"
+                     sizes="(min-width: 1024px) 410px, 250px" alt="Página de Barbato Bio aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
             <span class="pcard__name">Barbato Bio</span>
             <span class="pcard__niche">Saúde</span>
           </button>
           <button class="pcard" type="button" data-project="06">
-            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-06-estetica-zezinho.webp" alt="Página de Estética Zezinho aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-06-estetica-zezinho-900.webp"
+                     srcset="assets/img/portfolio/portfolio-06-estetica-zezinho-480.webp 480w,
+                             assets/img/portfolio/portfolio-06-estetica-zezinho-900.webp 900w"
+                     sizes="(min-width: 1024px) 410px, 250px" alt="Página de Estética Zezinho aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
             <span class="pcard__name">Estética Zezinho</span>
             <span class="pcard__niche">Estética automotiva</span>
           </button>
           <button class="pcard" type="button" data-project="07">
-            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-07-gabriela-guimaraes.webp" alt="Página de Gabriela Guimarães Makeup aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-07-gabriela-guimaraes-900.webp"
+                     srcset="assets/img/portfolio/portfolio-07-gabriela-guimaraes-480.webp 480w,
+                             assets/img/portfolio/portfolio-07-gabriela-guimaraes-900.webp 900w"
+                     sizes="(min-width: 1024px) 410px, 250px" alt="Página de Gabriela Guimarães Makeup aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
             <span class="pcard__name">Gabriela Guimarães Makeup</span>
             <span class="pcard__niche">Beleza</span>
           </button>
           <button class="pcard" type="button" data-project="08">
-            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-08-diamante-nails.webp" alt="Página de Diamante Nails aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
+            <span class="pcard__shot"><img src="assets/img/portfolio/portfolio-08-diamante-nails-900.webp"
+                     srcset="assets/img/portfolio/portfolio-08-diamante-nails-480.webp 480w,
+                             assets/img/portfolio/portfolio-08-diamante-nails-900.webp 900w"
+                     sizes="(min-width: 1024px) 410px, 250px" alt="Página de Diamante Nails aberta no desktop" width="1600" height="742" loading="lazy" decoding="async"></span>
             <span class="pcard__name">Diamante Nails</span>
             <span class="pcard__niche">Beleza</span>
           </button>
@@ -424,7 +468,10 @@ src="https://www.facebook.com/tr?id=1969205817041828&ev=PageView&noscript=1"
       <div class="services__grid" data-stagger>
         <button class="service paper card card--cyan card-lift service--invert reveal" type="button" data-service="landing">
           <span class="service__label">Serviço 01</span>
-          <span class="service__thumb"><img src="assets/img/servicos/landing.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span>
+          <span class="service__thumb"><img src="assets/img/servicos/landing-960.webp"
+                     srcset="assets/img/servicos/landing-480.webp 480w,
+                             assets/img/servicos/landing-960.webp 960w"
+                     sizes="330px" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span>
           <h3>Landing page de conversão</h3>
           <p>Uma página, um objetivo: fazer a pessoa te chamar.</p>
           <span class="service__more">Ver detalhes <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-seta"/></svg></span>
@@ -432,7 +479,10 @@ src="https://www.facebook.com/tr?id=1969205817041828&ev=PageView&noscript=1"
 
         <button class="service paper card card-lift reveal" type="button" data-service="site">
           <span class="service__label">Serviço 02</span>
-          <span class="service__thumb"><img src="assets/img/servicos/siteinstitucional.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span>
+          <span class="service__thumb"><img src="assets/img/servicos/siteinstitucional-960.webp"
+                     srcset="assets/img/servicos/siteinstitucional-480.webp 480w,
+                             assets/img/servicos/siteinstitucional-960.webp 960w"
+                     sizes="330px" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span>
           <h3>Site institucional</h3>
           <p>Sua empresa inteira explicada em poucas telas.</p>
           <span class="service__more">Ver detalhes <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-seta"/></svg></span>
@@ -440,7 +490,10 @@ src="https://www.facebook.com/tr?id=1969205817041828&ev=PageView&noscript=1"
 
         <button class="service paper card card-lift reveal" type="button" data-service="trafego">
           <span class="service__label">Serviço 03</span>
-          <span class="service__thumb"><img src="assets/img/servicos/trafegopago.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span>
+          <span class="service__thumb"><img src="assets/img/servicos/trafegopago-960.webp"
+                     srcset="assets/img/servicos/trafegopago-480.webp 480w,
+                             assets/img/servicos/trafegopago-960.webp 960w"
+                     sizes="330px" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span>
           <h3>Tráfego pago (Meta Ads)</h3>
           <p>Anúncio rodando para quem está perto e pode comprar.</p>
           <span class="service__more">Ver detalhes <svg class="icon" aria-hidden="true"><use href="assets/svg/icons.svg#i-seta"/></svg></span>
@@ -797,8 +850,13 @@ src="https://www.facebook.com/tr?id=1969205817041828&ev=PageView&noscript=1"
   <div class="container">
     <div class="footer__grid">
       <div>
+        <!-- O <svg> aqui e decorativo: quem carrega o nome acessivel e o
+             proprio link. Antes ele tinha role="img" + aria-label proprio, e o
+             link tinha outro por cima — dois nomes aninhados para o mesmo alvo.
+             O leitor de tela anunciava o de dentro como rotulo visivel e o de
+             fora como nome, e os dois nao batiam. Um nome so resolve. -->
         <a class="footer__logo" href="#topo" aria-label="dregermkt — início">
-          <svg viewBox="0 0 260 48" width="260" height="48" role="img" aria-label="dregermkt" focusable="false">
+          <svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true" focusable="false">
             <g fill="currentColor">
               <path d="M8 8h14c11 0 18 7.2 18 16s-7 16-18 16H8z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
               <circle cx="22" cy="24" r="3.6"/>
