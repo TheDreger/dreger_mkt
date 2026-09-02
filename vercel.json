@@ -19,6 +19,17 @@
       "permanent": true
     },
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "dregermkt.vercel.app"
+        }
+      ],
+      "destination": "https://www.dregermkt.com.br/$1",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
