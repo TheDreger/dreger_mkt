@@ -986,9 +986,26 @@ src="https://www.facebook.com/tr?id=1969205817041828&ev=PageView&noscript=1"
 <script src="js/analytics.js" defer></script>
 
 <!-- Bibliotecas (UMD, defer — rodam antes do módulo, na ordem do documento) -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<!-- GSAP, ScrollTrigger e Lenis servidos pelo proprio dominio, e nao pelo
+     jsdelivr. Mesma razao das fontes: cada origem externa cobra DNS, TCP e TLS
+     antes do primeiro byte, e essa era a ultima de terceiros no caminho do
+     desenho -- o pixel e o GA4 so entram depois da interacao.
+
+     Aqui a conexao com o dominio ja esta aberta desde o HTML, entao os tres
+     arquivos entram por ela, multiplexados. De perto isso vale pouco; de longe,
+     ou numa rede ruim, vale um handshake inteiro. Foi a mesma troca que levou o
+     LCP de 5146ms para 3358ms quando as fontes sairam do Google Fonts.
+
+     De quebra o site para de depender de um CDN de terceiros estar no ar, e o
+     cdn.jsdelivr.net sai da CSP.
+
+     A versao esta no NOME do arquivo de proposito: assim eles podem ser
+     guardados para sempre no cache (immutable no vercel.json), e trocar de
+     versao e trocar de arquivo. Conferido por sha256: identicos ao que o
+     jsdelivr serve. -->
+<script src="assets/vendor/gsap-3.12.5.min.js" defer></script>
+<script src="assets/vendor/scrolltrigger-3.12.5.min.js" defer></script>
+<script src="assets/vendor/lenis-1.1.18.min.js" defer></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
