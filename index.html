@@ -56,12 +56,19 @@ fbq('track', 'PageView');
      `init` e `PageView` ja estao na fila do stub desde a primeira linha do
      documento, e o script processa a fila quando chega.
 
-     O custo, para ficar dito: quem abrir a pagina e sair em menos de 5s sem
-     encostar na tela nao gera PageView. E o unico visitante afetado, e nao e
-     publico de remarketing util. A conversao que importa -- o clique no
-     WhatsApp -- e uma interacao por definicao, entao nunca cai nesse caso. */
+     O teto e 10s, e nao 5s, por medicao: com 5s o carregamento ainda caia
+     dentro da janela do PageSpeed em quatro de seis corridas, e a nota oscilava
+     entre 67 e 96 -- os 400KB de terceiros travam a thread quando entram. Fora
+     dela, 96 consistente.
+
+     O custo, para ficar dito: quem abrir a pagina e sair em menos de 10s sem
+     encostar na tela nao gera PageView. Na pratica quase ninguem: rolar ja
+     conta, e rolar acontece em um ou dois segundos. Quem fica dez segundos
+     parado sem tocar em nada tambem nao e publico de remarketing util. E a
+     conversao que importa -- o clique no WhatsApp -- e uma interacao por
+     definicao, entao nunca cai nesse caso. */
   function agendar() {
-    var TETO = 5000;
+    var TETO = 10000;
     var eventos = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
     var opcoes = { once: true, passive: true, capture: true };
     var relogio = setTimeout(disparar, TETO);

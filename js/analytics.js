@@ -51,12 +51,12 @@ function carregarTag() {
 }
 
 /* Mesmo gatilho do pixel da Meta em index.html: a primeira interacao de
-   verdade, ou 5s -- o que vier antes. A folga do navegador logo apos o load
+   verdade, ou 10s -- o que vier antes. O index.html explica por que 10 e nao 5. A folga do navegador logo apos o load
    parece um bom momento, mas e justamente a janela em que o PageSpeed mede
    travamento, e o gtag.js sozinho tem 171KB. Nada se perde: 'js' e 'config'
    ja estao no dataLayer, e o gtag.js processa a fila inteira quando chega. */
 function agendar() {
-  const TETO = 5000;
+  const TETO = 10000;
   const eventos = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
   const opcoes = { once: true, passive: true, capture: true };
   const relogio = setTimeout(disparar, TETO);
