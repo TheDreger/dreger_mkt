@@ -109,13 +109,30 @@ src="https://www.facebook.com/tr?id=1969205817041828&ev=PageView&noscript=1"
 <link rel="manifest" href="site.webmanifest">
 
 <!-- Fontes servidas pelo próprio domínio (css/fonts.css explica o porquê).
-     O preload é só das DUAS faces que o primeiro paint usa: DM Sans 700 latin
-     para o h1 (que é o elemento de LCP) e DM Sans 400 latin para o corpo. As
-     outras oito entram por unicode-range quando forem precisas. `crossorigin`
-     é obrigatório mesmo sendo mesma origem: fonte é sempre requisição CORS, e
-     sem ele o browser baixa o arquivo duas vezes. -->
+
+     São as CINCO faces que a primeira dobra desenha, medidas no navegador, não
+     supostas: DM Sans 700 no h1 (o elemento de LCP), DM Sans 500 no botão,
+     DM Sans 400 no texto de apoio, DM Mono 500 no "mkt" do logo e no eyebrow,
+     DM Mono 400 na linha de resposta. As outras cinco entram por unicode-range
+     quando forem precisas.
+
+     Por que preload e não deixar o CSS pedir: uma fonte citada só dentro do CSS
+     só começa a baixar depois que o navegador buscou E interpretou a folha de
+     estilo. O PageSpeed mostrava essa fila — HTML, depois estilo.css, só então
+     a fonte, 253ms no fim da corrente. O preload sai junto com o HTML e corta a
+     dependência. Com font-display: swap, chegar tarde não deixa o texto
+     invisível: ele aparece na fonte de sistema e TROCA depois, e é essa troca,
+     acontecendo em pedaços, que faz o Speed Index piorar.
+
+     A ordem importa: o navegador começa por cima, e a primeira é a face do h1.
+
+     `crossorigin` é obrigatório mesmo sendo mesma origem: fonte é sempre
+     requisição CORS, e sem ele o browser baixa o arquivo duas vezes. -->
 <link rel="preload" href="assets/fonts/dm-sans-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/dm-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- CSS: ordem obrigatória — fontes → tokens → base → components → sections -->
 <!-- Um arquivo so, gerado por scripts/build-css.mjs a partir de fonts, tokens,

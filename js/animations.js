@@ -228,11 +228,23 @@ export function initHeroIntro() {
 
   const tl = gsap().timeline({ defaults: { ease: 'power3.out' } });
 
-  tl.from('[data-hero="1"]', { opacity: 0, y: 16, duration: 0.4 })
-    .from(lines, { yPercent: 110, duration: 0.72, stagger: 0.06 }, '-=0.18')
-    .from('[data-hero="3"]', { opacity: 0, y: 20, duration: 0.5 }, '-=0.42')
-    .from('[data-hero="4"]', { opacity: 0, y: 20, duration: 0.5 }, '-=0.34')
-    .from('[data-hero="5"] li', { opacity: 0, y: 14, duration: 0.42, stagger: 0.07 }, '-=0.3');
+  /* Tempos encolhidos ~35%, mantendo a forma.
+
+     O Speed Index mede quanto tempo a tela leva para PARAR de mudar. Enquanto
+     as linhas do titulo sobem, a primeira dobra esta mudando, e cada quadro
+     conta contra a nota. No celular o titulo quebra em seis linhas: com o
+     stagger antigo a ultima so assentava 1,24s depois do inicio.
+
+     O LCP nao muda com isto -- medi: ele e registrado quando o h1 PINTA, junto
+     com o FCP, e nao quando a animacao termina. Quem ganha e o Speed Index.
+
+     A coreografia e a mesma: eyebrow, linhas mascaradas, apoio, botoes, lista.
+     So o relogio ficou mais rapido. */
+  tl.from('[data-hero="1"]', { opacity: 0, y: 16, duration: 0.28 })
+    .from(lines, { yPercent: 110, duration: 0.44, stagger: 0.04 }, '-=0.12')
+    .from('[data-hero="3"]', { opacity: 0, y: 20, duration: 0.34 }, '-=0.28')
+    .from('[data-hero="4"]', { opacity: 0, y: 20, duration: 0.34 }, '-=0.22')
+    .from('[data-hero="5"] li', { opacity: 0, y: 14, duration: 0.3, stagger: 0.05 }, '-=0.2');
 
   return tl;
 }
