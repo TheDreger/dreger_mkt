@@ -10,6 +10,14 @@ PROMPT.md
 WHATSAPP-CTAS.md
 README.md
 assets/ASSETS.md
-scripts/
+# scripts/* e nao scripts/: com a pasta inteira excluida, o `!` abaixo nao teria
+# efeito -- a regra do gitignore diz que nao da para reincluir um arquivo cujo
+# diretorio pai foi excluido. Listando o conteudo, a excecao passa a valer.
+scripts/*
+# Este precisa subir: o buildCommand do vercel.json o executa para montar o
+# css/estilo.css. Ele fica acessivel em /scripts/build-css.mjs, e tudo bem --
+# so junta arquivos de CSS que ja sao publicos, nao ha segredo nenhum nele.
+# O preparar-assets.ps1 continua de fora, junto com o resto da pasta.
+!scripts/build-css.mjs
 
 # (o .gitignore já mantém _raw/ e Imagens_corrigidas/ fora do repositório)
